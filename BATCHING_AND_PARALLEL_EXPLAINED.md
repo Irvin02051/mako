@@ -284,5 +284,29 @@ void validate_batch_parallel(ValidationBatch &batch) {
 
 **This is the key innovation:** Instead of validating transactions one-by-one sequentially, we batch them and validate the whole batch in parallel across multiple cores!
 
+---
+
+## Visualizing Hotspots with Flamegraphs
+
+To capture CPU flamegraphs for both the sequential baseline and batch+parallel runs, use `scripts/run_batch_parallel_flamegraph.sh`. It:
+- Builds `test_batch_validation_stress` if needed
+- Runs `perf record` for each scenario
+- Converts stacks with [Brendan Gregg's FlameGraph](https://github.com/brendangregg/FlameGraph) tools
+- Outputs SVGs under `results/batch_parallel_perf/flamegraphs`
+
+Usage:
+```
+git clone https://github.com/brendangregg/FlameGraph.git third-party/FlameGraph   # once
+bash scripts/run_batch_parallel_flamegraph.sh
+```
+
+Tweak workloads or parallelism by exporting:
+```
+NUM_CLIENT_THREADS=16 TXNS_PER_THREAD=8000 BATCH_OMP_THREADS=8 \
+  bash scripts/run_batch_parallel_flamegraph.sh
+```
+
+Open the generated SVGs in a browser to see where baseline vs. batch+parallel time is spent.
+
 
 

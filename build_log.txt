@@ -1,0 +1,789 @@
+cmake -S . -B build 
+CMake Warning at third-party/rusty-cpp/cmake/RustyCppSubmodule.cmake:230 (message):
+  RustyCpp build target not created.  Checker may not be available.
+Call Stack (most recent call first):
+  third-party/rusty-cpp/cmake/RustyCppSubmodule.cmake:419 (ensure_checker_built)
+  CMakeLists.txt:21 (include)
+
+
+-- Rusty C++ Checker submodule found at: /home/irvin/mako/third-party/rusty-cpp
+-- Checker will be built on demand at: /home/irvin/mako/third-party/rusty-cpp/target/release/rusty-cpp-checker
+-- C++ Borrow Checking enabled
+-- Checker will be built at: /home/irvin/mako/third-party/rusty-cpp/target/release/rusty-cpp-checker
+-- Build type: release
+-- Checking RustyCpp dependencies...
+-- Found cargo: /home/irvin/.cargo/bin/cargo
+-- Found libclang: /usr/lib/llvm-14/lib/libclang.so
+-- Found libclang headers: /usr/lib/llvm-14/include
+-- Found llvm-config: /usr/lib/llvm-14/bin/llvm-config
+-- Found Z3: /usr/lib/x86_64-linux-gnu/libz3.so
+-- Found Z3 headers: /usr/include
+-- I: /home/irvin/mako/third-party/erpc
+-- environment: eth
+CMake Deprecation Warning at third-party/erpc/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 2.8.12 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Compilation optimized for performance.
+-- Debugging is disabled.
+-- Profile-guided optimization is disabled.
+-- Logging level = none.
+-- Testing is disabled, so tests may fail.
+-- Selected transport = fake.
+-- Compiling app = latency
+-- DPDK not needed to build eRPC
+STATUS,server compiles
+-- GoogleTest found via find_package
+-- Test targets configured:
+--   - test_marshal: Marshal/Unmarshal tests
+--   - test_rpc: RPC client/server tests
+--   - test_rpc_extended: Extended RPC tests (timeouts, reconnection, load)
+--   - test_future: Future/async operation tests
+--   - test_reactor: Reactor/event system tests
+--   - test_reactor_extended: Extended reactor tests (events, coroutines, load)
+-- 
+-- Run tests with: make run_tests
+-- Or individually: make test && ctest
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/irvin/mako/build
+Building with 4 parallel jobs...
+cmake --build build --parallel 4  
+gmake[1]: warning: -j4 forced in submake: resetting jobserver mode.
+gmake[1]: Entering directory '/home/irvin/mako/build'
+gmake[2]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[  0%] Built target rcc_rpc_gen
+[  0%] Built target rust_build
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+Consolidate compiler generated dependencies of target mako
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+[  0%] Building rusty-cpp-checker (release mode) with environment: LIBCLANG_PATH=/usr/lib/llvm-14/lib;LLVM_CONFIG_PATH=/usr/lib/llvm-14/bin/llvm-config;Z3_SYS_Z3_HEADER=/usr/include/z3.h
+[  0%] Built target borrow_check_dbtest_dbtest
+[  0%] Building CXX object CMakeFiles/mako.dir/src/mako/txn_btree.cc.o
+[  0%] Building CXX object CMakeFiles/mako.dir/src/mako/txn.cc.o
+Consolidate compiler generated dependencies of target erpc
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[  9%] Built target erpc
+[ 10%] Building CXX object CMakeFiles/mako.dir/src/mako/txn_proto2_impl.cc.o
+warning: unused import: `crate::debug_println`
+ --> src/analysis/lifetime_checker.rs:5:5
+  |
+5 | use crate::debug_println;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::debug_println`
+ --> src/analysis/lifetime_inference.rs:3:5
+  |
+3 | use crate::debug_println;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `HashSet`
+  --> src/analysis/liveness.rs:13:33
+   |
+13 | use std::collections::{HashMap, HashSet};
+   |                                 ^^^^^^^
+
+warning: unused variable: `idx`
+   --> src/parser/ast_visitor.rs:691:22
+    |
+691 |                 for (idx, c) in children.iter().enumerate() {
+    |                      ^^^ help: if this is intentional, prefix it with an underscore: `_idx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `child_idx`
+   --> src/parser/ast_visitor.rs:773:38
+    |
+773 | ...                   for (child_idx, member_child) in c.get_children().iter().enumerate() {
+    |                            ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_child_idx`
+
+warning: unused variable: `member_child`
+   --> src/parser/ast_visitor.rs:773:49
+    |
+773 | ...                   for (child_idx, member_child) in c.get_children().iter().enumerate() {
+    |                                       ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_member_child`
+
+warning: unused variable: `semantic_parent`
+   --> src/parser/ast_visitor.rs:779:45
+    |
+779 | ...                   if let Some(semantic_parent) = c.get_semantic_parent() {
+    |                                   ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_semantic_parent`
+
+warning: unused variable: `lexical_parent`
+   --> src/parser/ast_visitor.rs:785:45
+    |
+785 | ...                   if let Some(lexical_parent) = c.get_lexical_parent() {
+    |                                   ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_lexical_parent`
+
+warning: unused variable: `idx`
+    --> src/parser/ast_visitor.rs:1083:18
+     |
+1083 |             for (idx, c) in children.iter().enumerate() {
+     |                  ^^^ help: if this is intentional, prefix it with an underscore: `_idx`
+
+warning: unused variable: `i`
+    --> src/parser/ast_visitor.rs:1113:26
+     |
+1113 |                     for (i, mc) in member_children.iter().enumerate() {
+     |                          ^ help: if this is intentional, prefix it with an underscore: `_i`
+
+warning: unused variable: `mc`
+    --> src/parser/ast_visitor.rs:1113:29
+     |
+1113 |                     for (i, mc) in member_children.iter().enumerate() {
+     |                             ^^ help: if this is intentional, prefix it with an underscore: `_mc`
+
+warning: unused variable: `i`
+    --> src/parser/ast_visitor.rs:1238:18
+     |
+1238 |             for (i, arg) in args.iter().enumerate() {
+     |                  ^ help: if this is intentional, prefix it with an underscore: `_i`
+
+warning: unused variable: `arg`
+    --> src/parser/ast_visitor.rs:1238:21
+     |
+1238 |             for (i, arg) in args.iter().enumerate() {
+     |                     ^^^ help: if this is intentional, prefix it with an underscore: `_arg`
+
+warning: unused variable: `ref_entity`
+    --> src/parser/ast_visitor.rs:1259:25
+     |
+1259 |             if let Some(ref_entity) = entity.get_reference() {
+     |                         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_ref_entity`
+
+warning: unused variable: `child_ref`
+    --> src/parser/ast_visitor.rs:1286:29
+     |
+1286 |                 if let Some(child_ref) = child.get_reference() {
+     |                             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_child_ref`
+
+warning: unused variable: `e`
+  --> src/parser/header_cache.rs:67:24
+   |
+67 |             if let Err(e) = self.external_annotations.parse_content(&content) {
+   |                        ^ help: if this is intentional, prefix it with an underscore: `_e`
+
+warning: unused variable: `name`
+   --> src/parser/header_cache.rs:101:14
+    |
+101 |         for (name, mode) in &self.safety_annotations {
+    |              ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `mode`
+   --> src/parser/header_cache.rs:101:20
+    |
+101 |         for (name, mode) in &self.safety_annotations {
+    |                    ^^^^ help: if this is intentional, prefix it with an underscore: `_mode`
+
+warning: unused variable: `name`
+   --> src/parser/header_cache.rs:174:29
+    |
+174 |                 if let Some(name) = entity.get_name() {
+    |                             ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `comment_content`
+  --> src/parser/external_annotations.rs:79:17
+   |
+79 |         let mut comment_content = String::new();
+   |                 ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_comment_content`
+
+warning: variable does not need to be mutable
+  --> src/parser/external_annotations.rs:79:13
+   |
+79 |         let mut comment_content = String::new();
+   |             ----^^^^^^^^^^^^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `return_lifetime` is never read
+   --> src/parser/external_annotations.rs:283:17
+    |
+283 |         let mut return_lifetime = None;
+    |                 ^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `template_kind`
+   --> src/parser/mod.rs:105:13
+    |
+105 |         let template_kind = entity.get_template_kind();
+    |             ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_template_kind`
+
+warning: unused variable: `template_args`
+   --> src/parser/mod.rs:106:13
+    |
+106 |         let template_args = entity.get_template_arguments();
+    |             ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_template_args`
+
+warning: unused variable: `field`
+   --> src/ir/mod.rs:421:44
+    |
+421 |         Expression::MemberAccess { object, field } => {
+    |                                            ^^^^^ help: try ignoring the field: `field: _`
+
+warning: unused variable: `name`
+   --> src/ir/mod.rs:473:36
+    |
+473 |         Expression::FunctionCall { name, args } => {
+    |                                    ^^^^ help: try ignoring the field: `name: _`
+
+warning: unused variable: `left`
+   --> src/ir/mod.rs:485:32
+    |
+485 |         Expression::BinaryOp { left, right, op } => {
+    |                                ^^^^ help: try ignoring the field: `left: _`
+
+warning: unused variable: `right`
+   --> src/ir/mod.rs:485:38
+    |
+485 |         Expression::BinaryOp { left, right, op } => {
+    |                                      ^^^^^ help: try ignoring the field: `right: _`
+
+warning: unused variable: `op`
+   --> src/ir/mod.rs:485:45
+    |
+485 |         Expression::BinaryOp { left, right, op } => {
+    |                                             ^^ help: try ignoring the field: `op: _`
+
+warning: unreachable pattern
+    --> src/ir/mod.rs:1006:29
+     |
+ 959 | ...                   crate::parser::Expression::Move(inner) => {
+     |                       -------------------------------------- matches all the relevant values
+...
+1006 | ...                   crate::parser::Expression::Move(inner) => {
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no value can reach this
+     |
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `name`
+    --> src/ir/mod.rs:1258:18
+     |
+1258 |             for (name, info) in variables.iter() {
+     |                  ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `info`
+    --> src/ir/mod.rs:1258:24
+     |
+1258 |             for (name, info) in variables.iter() {
+     |                        ^^^^ help: if this is intentional, prefix it with an underscore: `_info`
+
+warning: unused variable: `name`
+    --> src/ir/mod.rs:1279:18
+     |
+1279 |             for (name, decl_idx, has_dest) in &vars_to_drop {
+     |                  ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `decl_idx`
+    --> src/ir/mod.rs:1279:24
+     |
+1279 |             for (name, decl_idx, has_dest) in &vars_to_drop {
+     |                        ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_decl_idx`
+
+warning: unused variable: `has_dest`
+    --> src/ir/mod.rs:1279:34
+     |
+1279 |             for (name, decl_idx, has_dest) in &vars_to_drop {
+     |                                  ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_has_dest`
+
+warning: unused variable: `inner`
+    --> src/ir/mod.rs:1393:54
+     |
+1393 |                 crate::parser::Expression::AddressOf(inner) => {
+     |                                                      ^^^^^ help: if this is intentional, prefix it with an underscore: `_inner`
+
+warning: unused variable: `right`
+    --> src/ir/mod.rs:1398:65
+     |
+1398 |                 crate::parser::Expression::BinaryOp { left, op, right } if op == "=" => {
+     |                                                                 ^^^^^ help: try ignoring the field: `right: _`
+
+warning: unused variable: `var_info`
+   --> src/analysis/lifetime_checker.rs:238:20
+    |
+238 |     for (var_name, var_info) in &function.variables {
+    |                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_var_info`
+
+warning: unused variable: `idx`
+   --> src/analysis/lifetime_checker.rs:261:14
+    |
+261 |         for (idx, statement) in block.statements.iter().enumerate() {
+    |              ^^^ help: if this is intentional, prefix it with an underscore: `_idx`
+
+warning: unused variable: `var`
+  --> src/analysis/liveness.rs:73:14
+   |
+73 |         for (var, idx) in &last_uses {
+   |              ^^^ help: if this is intentional, prefix it with an underscore: `_var`
+
+warning: unused variable: `idx`
+  --> src/analysis/liveness.rs:73:19
+   |
+73 |         for (var, idx) in &last_uses {
+   |                   ^^^ help: if this is intentional, prefix it with an underscore: `_idx`
+
+warning: unused variable: `current_scope`
+   --> src/analysis/mod.rs:855:17
+    |
+855 |             let current_scope = ownership_tracker.scope_stack.len();
+    |                 ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_scope`
+
+warning: unused variable: `current_scope_level`
+    --> src/analysis/mod.rs:1246:17
+     |
+1246 |             let current_scope_level = self.scope_stack.len() + 1; // +1 because we just popped
+     |                 ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_scope_level`
+
+warning: unused variable: `then_borrowers`
+    --> src/analysis/mod.rs:1407:21
+     |
+1407 |                 let then_borrowers: HashSet<String> = then_borrows.iter().map(|b| b.borrower.clone()).collect();
+     |                     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_then_borrowers`
+
+warning: function `extract_qualified_function_name` is never used
+   --> src/parser/safety_annotations.rs:257:4
+    |
+257 | fn extract_qualified_function_name(before_paren: &str) -> Option<String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `returns_reference` is never used
+   --> src/analysis/mod.rs:180:4
+    |
+180 | fn returns_reference(return_type: &str) -> bool {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: field `this_context` is never read
+    --> src/analysis/mod.rs:1020:5
+     |
+1001 | struct OwnershipTracker {
+     |        ---------------- field in this struct
+...
+1020 |     this_context: Option<ThisContext>,
+     |     ^^^^^^^^^^^^
+
+warning: fields `borrowed_from`, `kind`, and `scope` are never read
+    --> src/analysis/mod.rs:1067:5
+     |
+1065 | struct ActiveBorrow {
+     |        ------------ fields in this struct
+1066 |     borrower: String,      // The reference variable that is borrowing (e.g., "ref")
+1067 |     borrowed_from: String, // The variable being borrowed from (e.g., "ptr")
+     |     ^^^^^^^^^^^^^
+1068 |     kind: BorrowKind,
+     |     ^^^^
+1069 |     scope: usize,          // Scope level where this borrow was created
+     |     ^^^^^
+     |
+     = note: `ActiveBorrow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Borrowed`, `MutBorrowed`, `ConstBorrowed`, and `Consumed` are never constructed
+    --> src/analysis/mod.rs:1075:5
+     |
+1074 | enum ThisContext {
+     |      ----------- variants in this enum
+1075 |     Borrowed,       // Regular method - implicit &self
+     |     ^^^^^^^^
+1076 |     MutBorrowed,    // Mutable method - implicit &mut self
+     |     ^^^^^^^^^^^
+1077 |     ConstBorrowed,  // Const method - const &self
+     |     ^^^^^^^^^^^^^
+1078 |     Consumed,       // Rvalue ref method - implicit &&self (owned)
+     |     ^^^^^^^^
+     |
+     = note: `ThisContext` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `new`, `can_move_from_this`, and `set_this_context` are never used
+    --> src/analysis/mod.rs:1082:8
+     |
+1081 | impl OwnershipTracker {
+     | --------------------- associated items in this implementation
+1082 |     fn new() -> Self {
+     |        ^^^
+...
+1227 |     fn can_move_from_this(&self) -> bool {
+     |        ^^^^^^^^^^^^^^^^^^
+...
+1236 |     fn set_this_context(&mut self, context: Option<ThisContext>) {
+     |        ^^^^^^^^^^^^^^^^
+
+warning: function `check_statement_for_unsafe_calls` is never used
+  --> src/analysis/unsafe_propagation.rs:60:4
+   |
+60 | fn check_statement_for_unsafe_calls(
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `find_unsafe_function_call` is never used
+   --> src/analysis/unsafe_propagation.rs:218:4
+    |
+218 | fn find_unsafe_function_call(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `is_function_safe` is never used
+   --> src/analysis/unsafe_propagation.rs:310:4
+    |
+310 | fn is_function_safe(
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `is_function_safe_with_external` is never used
+   --> src/analysis/unsafe_propagation.rs:352:4
+    |
+352 | fn is_function_safe_with_external(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rusty-cpp` (lib) generated 54 warnings (run `cargo fix --lib -p rusty-cpp` to apply 4 suggestions)
+warning: unused import: `template_context::TemplateContext`
+  --> src/parser/mod.rs:14:9
+   |
+14 | pub use template_context::TemplateContext;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::debug_println`
+ --> src/analysis/lifetime_checker.rs:5:5
+  |
+5 | use crate::debug_println;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `e`
+   --> src/main.rs:100:20
+    |
+100 |         if let Err(e) = header_cache.external_annotations.parse_content(&source_content) {
+    |                    ^ help: if this is intentional, prefix it with an underscore: `_e`
+
+warning: multiple fields are never read
+   --> src/parser/ast_visitor.rs:142:9
+    |
+141 | pub struct Class {
+    |            ----- fields in this struct
+142 |     pub name: String,
+    |         ^^^^
+143 |     pub template_parameters: Vec<String>,  // e.g., ["T", "Args"] for template<typename T, typename... Args>
+    |         ^^^^^^^^^^^^^^^^^^^
+144 |     pub is_template: bool,
+    |         ^^^^^^^^^^^
+145 |     pub members: Vec<Variable>,            // Member fields
+    |         ^^^^^^^
+146 |     pub methods: Vec<Function>,            // Member methods
+    |         ^^^^^^^
+147 |     pub base_classes: Vec<String>,         // Base class names (may contain packs like "Bases...")
+    |         ^^^^^^^^^^^^
+148 |     pub location: SourceLocation,
+    |         ^^^^^^^^
+    |
+    = note: `Class` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `get_safety_annotation` is never used
+  --> src/parser/header_cache.rs:49:12
+   |
+27 | impl HeaderCache {
+   | ---------------- method in this implementation
+...
+49 |     pub fn get_safety_annotation(&self, func_name: &str) -> Option<SafetyMode> {
+   |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_qualified_function_name` is never used
+   --> src/parser/safety_annotations.rs:257:4
+    |
+257 | fn extract_qualified_function_name(before_paren: &str) -> Option<String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TemplateContext` is never constructed
+  --> src/parser/template_context.rs:12:12
+   |
+12 | pub struct TemplateContext {
+   |            ^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `enter_template`, `exit_template`, `is_type_parameter`, `get_type_parameters`, and `is_in_template` are never used
+  --> src/parser/template_context.rs:20:12
+   |
+18 | impl TemplateContext {
+   | -------------------- associated items in this implementation
+19 |     /// Create a new empty template context
+20 |     pub fn new() -> Self {
+   |            ^^^
+...
+35 |     pub fn enter_template(&mut self, params: Vec<String>) {
+   |            ^^^^^^^^^^^^^^
+...
+40 |     pub fn exit_template(&mut self) {
+   |            ^^^^^^^^^^^^^
+...
+51 |     pub fn is_type_parameter(&self, name: &str) -> bool {
+   |            ^^^^^^^^^^^^^^^^^
+...
+56 |     pub fn get_type_parameters(&self) -> &HashSet<String> {
+   |            ^^^^^^^^^^^^^^^^^^^
+...
+61 |     pub fn is_in_template(&self) -> bool {
+   |            ^^^^^^^^^^^^^^
+
+warning: enum `TypeLifetime` is never used
+ --> src/parser/type_annotations.rs:9:10
+  |
+9 | pub enum TypeLifetime {
+  |          ^^^^^^^^^^^^
+
+warning: struct `MethodLifetime` is never constructed
+  --> src/parser/type_annotations.rs:27:12
+   |
+27 | pub struct MethodLifetime {
+   |            ^^^^^^^^^^^^^^
+
+warning: struct `TypeLifetimeSpec` is never constructed
+  --> src/parser/type_annotations.rs:35:12
+   |
+35 | pub struct TypeLifetimeSpec {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: struct `TypeLifetimeRegistry` is never constructed
+  --> src/parser/type_annotations.rs:43:12
+   |
+43 | pub struct TypeLifetimeRegistry {
+   |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `get_type_spec`, `add_type_spec`, and `load_stl_annotations` are never used
+  --> src/parser/type_annotations.rs:48:12
+   |
+47 | impl TypeLifetimeRegistry {
+   | ------------------------- associated items in this implementation
+48 |     pub fn new() -> Self {
+   |            ^^^
+...
+56 |     pub fn get_type_spec(&self, type_name: &str) -> Option<&TypeLifetimeSpec> {
+   |            ^^^^^^^^^^^^^
+...
+62 |     pub fn add_type_spec(&mut self, spec: TypeLifetimeSpec) {
+   |            ^^^^^^^^^^^^^
+...
+67 |     fn load_stl_annotations(&mut self) {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_type_lifetime_annotation` is never used
+   --> src/parser/type_annotations.rs:254:8
+    |
+254 | pub fn parse_type_lifetime_annotation(comment: &str) -> Option<TypeLifetimeSpec> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_method_lifetime` is never used
+   --> src/parser/type_annotations.rs:290:4
+    |
+290 | fn parse_method_lifetime(line: &str, spec: &mut TypeLifetimeSpec) {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_member_lifetime` is never used
+   --> src/parser/type_annotations.rs:313:4
+    |
+313 | fn parse_member_lifetime(line: &str, spec: &mut TypeLifetimeSpec) {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `parse_param_types` is never used
+   --> src/parser/type_annotations.rs:330:4
+    |
+330 | fn parse_param_types(params: &str) -> Vec<TypeLifetime> {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: function `parse_type_lifetime` is never used
+   --> src/parser/type_annotations.rs:340:4
+    |
+340 | fn parse_type_lifetime(s: &str) -> TypeLifetime {
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_lifetime_name` is never used
+   --> src/parser/type_annotations.rs:370:4
+    |
+370 | fn extract_lifetime_name(s: &str) -> Option<String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_base_type` is never used
+   --> src/parser/type_annotations.rs:377:4
+    |
+377 | fn extract_base_type(type_name: &str) -> &str {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: fields `name`, `lifetime_spec`, `param_lifetimes`, `return_lifetime`, and `lifetime_constraints` are never read
+  --> src/parser/external_annotations.rs:17:9
+   |
+16 | pub struct ExternalFunctionAnnotation {
+   |            -------------------------- fields in this struct
+17 |     pub name: String,
+   |         ^^^^
+18 |     pub safety: ExternalSafety,
+19 |     pub lifetime_spec: Option<String>, // Raw lifetime specification for future use
+   |         ^^^^^^^^^^^^^
+20 |     pub param_lifetimes: Vec<String>,  // Parameter lifetime annotations
+   |         ^^^^^^^^^^^^^^^
+21 |     pub return_lifetime: Option<String>, // Return type lifetime
+   |         ^^^^^^^^^^^^^^^
+22 |     pub lifetime_constraints: Vec<String>, // Where clauses
+   |         ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `ExternalFunctionAnnotation` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `from_file` and `set_active_profile` are never used
+   --> src/parser/external_annotations.rs:67:12
+    |
+ 51 | impl ExternalAnnotations {
+    | ------------------------ associated items in this implementation
+...
+ 67 |     pub fn from_file(path: &Path) -> Result<Self, String> {
+    |            ^^^^^^^^^
+...
+622 |     pub fn set_active_profile(&mut self, profile_name: &str) -> Result<(), String> {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: fields `class_name` and `template_parameters` are never read
+  --> src/ir/mod.rs:64:9
+   |
+54 | pub struct IrFunction {
+   |            ---------- fields in this struct
+...
+64 |     pub class_name: Option<String>,
+   |         ^^^^^^^^^^
+65 |     // Template information
+66 |     pub template_parameters: Vec<String>,  // e.g., ["T", "U"] for template<typename T, typename U>
+   |         ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `IrFunction` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `check_unsafe_propagation` is never used
+  --> src/analysis/unsafe_propagation.rs:12:8
+   |
+12 | pub fn check_unsafe_propagation(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `clear_field_borrow`, `method_qualifier`, `is_field_moved`, and `is_field_borrowed` are never used
+   --> src/analysis/this_tracking.rs:183:12
+    |
+ 23 | impl ThisPointerTracker {
+    | ----------------------- methods in this implementation
+...
+183 |     pub fn clear_field_borrow(&mut self, field: &str) {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+188 |     pub fn method_qualifier(&self) -> Option<&MethodQualifier> {
+    |            ^^^^^^^^^^^^^^^^
+...
+193 |     pub fn is_field_moved(&self, field: &str) -> bool {
+    |            ^^^^^^^^^^^^^^
+...
+198 |     pub fn is_field_borrowed(&self, field: &str) -> bool {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: `rusty-cpp` (bin "rusty-cpp-checker") generated 77 warnings (52 duplicates) (run `cargo fix --bin "rusty-cpp-checker"` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.10s
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 10%] Built target build_rusty_cpp_checker
+[ 10%] Building CXX object CMakeFiles/mako.dir/src/mako/varint.cc.o
+gmake[3]: Entering directory '/home/irvin/mako/build'
+Consolidate compiler generated dependencies of target rrr
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 16%] Built target rrr
+[ 16%] Building CXX object CMakeFiles/mako.dir/src/mako/masstree/compiler.cc.o
+In file included from /home/irvin/mako/src/mako/txn_proto2_impl.h:12,
+                 from /home/irvin/mako/src/mako/txn.cc:4:
+/home/irvin/mako/src/mako/txn_impl.h: In member function ‘bool transaction<Protocol, Traits>::commit(bool)’:
+/home/irvin/mako/src/mako/txn_impl.h:396:12: error: ‘skip_individual_validation_flag’ was not declared in this scope
+  396 |       if (!skip_individual_validation_flag && !read_set.empty()) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gmake[3]: Entering directory '/home/irvin/mako/build'
+/home/irvin/mako/src/mako/txn_impl.h:424:12: error: ‘skip_individual_validation_flag’ was not declared in this scope
+  424 |       if (!skip_individual_validation_flag && !absent_set.empty()) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Consolidate compiler generated dependencies of target gtest
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 17%] Built target gtest
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+[ 17%] Building CXX object third-party/erpc/third_party/gflags/CMakeFiles/gflags_nothreads_static.dir/src/gflags.cc.o
+In file included from /home/irvin/mako/src/mako/txn_proto2_impl.h:12,
+                 from /home/irvin/mako/src/mako/txn_proto2_impl.cc:9:
+/home/irvin/mako/src/mako/txn_impl.h: In member function ‘bool transaction<Protocol, Traits>::commit(bool)’:
+/home/irvin/mako/src/mako/txn_impl.h:396:12: error: ‘skip_individual_validation_flag’ was not declared in this scope
+  396 |       if (!skip_individual_validation_flag && !read_set.empty()) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/irvin/mako/src/mako/txn_impl.h:424:12: error: ‘skip_individual_validation_flag’ was not declared in this scope
+  424 |       if (!skip_individual_validation_flag && !absent_set.empty()) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/irvin/mako/src/mako/txn_proto2_impl.h:12,
+                 from /home/irvin/mako/src/mako/txn_btree.cc:8:
+/home/irvin/mako/src/mako/txn_impl.h: In member function ‘bool transaction<Protocol, Traits>::commit(bool)’:
+/home/irvin/mako/src/mako/txn_impl.h:396:12: error: ‘skip_individual_validation_flag’ was not declared in this scope
+  396 |       if (!skip_individual_validation_flag && !read_set.empty()) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/irvin/mako/src/mako/txn_impl.h:424:12: error: ‘skip_individual_validation_flag’ was not declared in this scope
+  424 |       if (!skip_individual_validation_flag && !absent_set.empty()) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gmake[3]: *** [CMakeFiles/mako.dir/build.make:244: CMakeFiles/mako.dir/src/mako/txn.cc.o] Error 1
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+[ 18%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_encoding.c.o
+[ 18%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_histogram.c.o
+gmake[3]: *** [CMakeFiles/mako.dir/build.make:258: CMakeFiles/mako.dir/src/mako/txn_proto2_impl.cc.o] Error 1
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+[ 18%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_encoding.c.o
+[ 19%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_histogram.c.o
+[ 19%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_histogram_log.c.o
+[ 19%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_histogram_log.c.o
+[ 19%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_interval_recorder.c.o
+[ 20%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_thread.c.o
+[ 20%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_time.c.o
+[ 20%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram_static.dir/hdr_writer_reader_phaser.c.o
+[ 20%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_interval_recorder.c.o
+[ 21%] Linking C static library libhdr_histogram_static.a
+[ 22%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_thread.c.o
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 22%] Built target hdr_histogram_static
+[ 23%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_time.c.o
+[ 23%] Building CXX object third-party/erpc/third_party/gflags/CMakeFiles/gflags_nothreads_static.dir/src/gflags_reporting.cc.o
+[ 23%] Building C object third-party/erpc/third_party/HdrHistogram_c/src/CMakeFiles/hdr_histogram.dir/hdr_writer_reader_phaser.c.o
+[ 23%] Linking C shared library libhdr_histogram.so
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 23%] Built target hdr_histogram
+gmake[3]: Entering directory '/home/irvin/mako/build'
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[3]: Entering directory '/home/irvin/mako/build'
+[ 23%] Building CXX object third-party/erpc/third_party/googletest/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+gmake[3]: *** [CMakeFiles/mako.dir/build.make:230: CMakeFiles/mako.dir/src/mako/txn_btree.cc.o] Error 1
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+gmake[2]: *** [CMakeFiles/Makefile2:409: CMakeFiles/mako.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+[ 23%] Building CXX object third-party/erpc/third_party/gflags/CMakeFiles/gflags_nothreads_static.dir/src/gflags_completions.cc.o
+[ 23%] Linking CXX static library libgflags_nothreads.a
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 23%] Built target gflags_nothreads_static
+[ 24%] Linking CXX static library ../../../../../lib/libgmock.a
+gmake[3]: Leaving directory '/home/irvin/mako/build'
+[ 24%] Built target gmock
+gmake[2]: Leaving directory '/home/irvin/mako/build'
+gmake[1]: *** [Makefile:166: all] Error 2
+gmake[1]: Leaving directory '/home/irvin/mako/build'
+make: *** [Makefile:15: build] Error 2
