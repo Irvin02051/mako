@@ -1,0 +1,296 @@
+# Command: ./build/dbtest -q config/mako_single_node.yml -N local_s0 -t 2
+# Working dir: /home/irvin/mako
+20251106-02:43.55-238949(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.55-239071(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.55-239089(us) 33923 * handle_new_config_format (dbtest.cc:131):    Site local_s0: shard=0, replica_idx=0, is_leader=1, cluster=localhost
+allocator::Initialize()
+  hugepgsize: 2097152
+  use MADV_WILLNEED: 1
+  mmap() region [0x745457800000, 0x745497a00000)
+cpu0 owns [0x745457800000, 0x745477800000)
+cpu1 owns [0x745477800000, 0x745497800000)
+Database Benchmark:
+  pid: 33923
+settings:
+  num-cpus    : 4
+  num-threads : 2
+  shardIndex  : 0
+  paxos_proc_name  : localhost
+  nshards     : 1
+  is_micro    : 0
+  is_replicated : 0
+  var-encode  : yes
+  allocator   : jemalloc
+system properties:
+  tuple_prefetch          : no
+  btree_node_prefetch     : yes
+tpcc settings:
+  cross_partition_transactions : 1
+  read_only_snapshots          : 1
+  partition_locks              : 0
+  separate_tree_per_partition  : 1
+  new_order_remote_item_pct    : 1
+  new_order_fast_id_gen        : 1
+  uniform_item_dist            : 0
+  order_status_scan_hack       : 0
+  workload_mix                 : [45, 43, 4, 4, 4]
+new table is createded with name: customer_0, table-id: 1, on shard-server id:0
+new table is createded with name: customer_1, table-id: 2, on shard-server id:0
+new table is createded with name: customer_name_idx_0, table-id: 3, on shard-server id:0
+new table is createded with name: customer_name_idx_1, table-id: 4, on shard-server id:0
+new table is createded with name: district_0, table-id: 5, on shard-server id:0
+new table is createded with name: district_1, table-id: 6, on shard-server id:0
+new table is createded with name: history_0, table-id: 7, on shard-server id:0
+new table is createded with name: history_1, table-id: 8, on shard-server id:0
+new table is createded with name: new_order_0, table-id: 9, on shard-server id:0
+new table is createded with name: new_order_1, table-id: 10, on shard-server id:0
+new table is createded with name: oorder_0, table-id: 11, on shard-server id:0
+new table is createded with name: oorder_1, table-id: 12, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_0, table-id: 13, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_1, table-id: 14, on shard-server id:0
+new table is createded with name: order_line_0, table-id: 15, on shard-server id:0
+new table is createded with name: order_line_1, table-id: 16, on shard-server id:0
+new table is createded with name: stock_0, table-id: 17, on shard-server id:0
+new table is createded with name: stock_1, table-id: 18, on shard-server id:0
+new table is createded with name: stock_data_0, table-id: 19, on shard-server id:0
+new table is createded with name: stock_data_1, table-id: 20, on shard-server id:0
+new table is createded with name: warehouse_0, table-id: 21, on shard-server id:0
+new table is createded with name: warehouse_1, table-id: 22, on shard-server id:0
+new table is createded with name: item, table-id: 23, on shard-server id:0
+20251106-02:43.55-241714(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.55-241767(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.55-242780(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.55-242838(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+[TRANSPORT] Using default: rrr
+20251106-02:43.55-248603(us) 33923 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31008 (listening on 0.0.0.0:31008)
+20251106-02:43.55-248633(us) 33923 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31008
+20251106-02:43.55-248643(us) 33923 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31007 (listening on 0.0.0.0:31007)
+20251106-02:43.55-248670(us) 33923 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31007
+20251106-02:43.55-248688(us) 33923 * RunEventLoop    (rrr_rpc_backend.cc:508): RrrRpcBackend::RunEventLoop: Starting event loop
+20251106-02:43.55-249060(us) 33923 * RunEventLoop    (rrr_rpc_backend.cc:508): RrrRpcBackend::RunEventLoop: Starting event loop
+20251106-02:43.55-249586(us) 33923 ! run             (bench.cc:357):     # of loaders size:6
+start worker:8445
+[INFO] finished loading warehouse
+[INFO]   * average warehouse record length: 97 bytes
+[INFO] finished loading item
+[INFO]   * average item record length: 84.1739 bytes
+PinToWarehouseId(): coreid=2 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=3 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=3 pinned to whse=2 (partid=1)
+[INFO] finished loading district
+[INFO]   * average district record length: 99 bytes
+PinToWarehouseId(): coreid=2 pinned to whse=2 (partid=1)
+[INFO] finished loading stock
+[INFO]   * average stock record length: 8 bytes
+PinToWarehouseId(): coreid=5 pinned to whse=1 (partid=0)
+num batches: 30
+PinToWarehouseId(): coreid=4 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=5 pinned to whse=2 (partid=1)
+[INFO] finished loading order
+[INFO]   * average order_line record length: 11.1187 bytes
+[INFO]   * average oorder record length: 7.7038 bytes
+[INFO]   * average new_order record length: 12 bytes
+PinToWarehouseId(): coreid=4 pinned to whse=2 (partid=1)
+[INFO] finished loading customer
+[INFO]   * average customer record length: 153.862 bytes 
+timed region dataloading took 2427.04 ms
+DB size: 284.617 MB
+[0, 0, 0] txns persisted in loading phase
+20251106-02:43.57-676672(us) 33923 ! run             (bench.cc:410):     # of nthreads:2
+starting benchmark...
+--------------Finish loading data and wait for others completing load phase ------------
+tpcc: worker id 8 => warehouses [1, 2)
+tpcc: worker id 9 => warehouses [2, 3)
+No JEMALLOC_NO_RENAME
+No JEMALLOC_NO_RENAME
+20251106-02:43.57-680683(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.57-680757(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.57-680811(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.57-680857(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.57-680972(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.57-681003(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.57-681037(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.57-681074(us) 33923 * [TRANSPORT] Using default: rrr
+ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-02:43.57-681242(us) 33923 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31000 (listening on 0.0.0.0:31000)
+20251106-02:43.57-681256(us) 33923 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31000
+20251106-02:43.57-681377(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.57-681412(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.57-681454(us) 33923 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31001 (listening on 0.0.0.0:31001)
+20251106-02:43.57-681472(us) 33923 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31001
+20251106-02:43.57-681620(us) 33923 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:43.57-681763(us) 33923 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-02:43.57-682028(us) 33923 ! run             (bench.cc:461):     start the running time, runTime:30
+20251106-02:43.57-682097(us) 33923 ! run             (bench.cc:473):     runtime time left:30000 ms, bool:1
+20251106-02:43.58-688378(us) 33923 ! run             (bench.cc:473):     runtime time left:29000 ms, bool:1
+20251106-02:43.59-694775(us) 33923 ! run             (bench.cc:473):     runtime time left:28000 ms, bool:1
+20251106-02:44.00-701564(us) 33923 ! run             (bench.cc:473):     runtime time left:27000 ms, bool:1
+20251106-02:44.01-707464(us) 33923 ! run             (bench.cc:473):     runtime time left:26000 ms, bool:1
+20251106-02:44.02-713640(us) 33923 ! run             (bench.cc:473):     runtime time left:25000 ms, bool:1
+20251106-02:44.03-719676(us) 33923 ! run             (bench.cc:473):     runtime time left:24000 ms, bool:1
+20251106-02:44.04-728344(us) 33923 ! run             (bench.cc:473):     runtime time left:23000 ms, bool:1
+20251106-02:44.05-734378(us) 33923 ! run             (bench.cc:473):     runtime time left:22000 ms, bool:1
+20251106-02:44.06-742204(us) 33923 ! run             (bench.cc:473):     runtime time left:21000 ms, bool:1
+20251106-02:44.07-748790(us) 33923 ! run             (bench.cc:473):     runtime time left:20000 ms, bool:1
+20251106-02:44.08-758331(us) 33923 ! run             (bench.cc:473):     runtime time left:19000 ms, bool:1
+20251106-02:44.09-764518(us) 33923 ! run             (bench.cc:473):     runtime time left:18000 ms, bool:1
+20251106-02:44.10-770625(us) 33923 ! run             (bench.cc:473):     runtime time left:17000 ms, bool:1
+20251106-02:44.11-776812(us) 33923 ! run             (bench.cc:473):     runtime time left:16000 ms, bool:1
+20251106-02:44.12-782969(us) 33923 ! run             (bench.cc:473):     runtime time left:15000 ms, bool:1
+20251106-02:44.13-789004(us) 33923 ! run             (bench.cc:473):     runtime time left:14000 ms, bool:1
+20251106-02:44.14-796549(us) 33923 ! run             (bench.cc:473):     runtime time left:13000 ms, bool:1
+20251106-02:44.15-802981(us) 33923 ! run             (bench.cc:473):     runtime time left:12000 ms, bool:1
+20251106-02:44.16-809850(us) 33923 ! run             (bench.cc:473):     runtime time left:11000 ms, bool:1
+20251106-02:44.17-816019(us) 33923 ! run             (bench.cc:473):     runtime time left:10000 ms, bool:1
+20251106-02:44.18-823312(us) 33923 ! run             (bench.cc:473):     runtime time left:9000 ms, bool:1
+20251106-02:44.19-828904(us) 33923 ! run             (bench.cc:473):     runtime time left:8000 ms, bool:1
+20251106-02:44.20-834868(us) 33923 ! run             (bench.cc:473):     runtime time left:7000 ms, bool:1
+20251106-02:44.21-841113(us) 33923 ! run             (bench.cc:473):     runtime time left:6000 ms, bool:1
+20251106-02:44.22-847662(us) 33923 ! run             (bench.cc:473):     runtime time left:5000 ms, bool:1
+20251106-02:44.23-854057(us) 33923 ! run             (bench.cc:473):     runtime time left:4000 ms, bool:1
+20251106-02:44.24-860071(us) 33923 ! run             (bench.cc:473):     runtime time left:3000 ms, bool:1
+20251106-02:44.25-865967(us) 33923 ! run             (bench.cc:473):     runtime time left:2000 ms, bool:1
+20251106-02:44.26-872112(us) 33923 ! run             (bench.cc:473):     runtime time left:1000 ms, bool:1
+20251106-02:44.27-879035(us) 33923 ! run             (bench.cc:483):     runtime_plus:0
+[SHUTDOWN] Setting running=false to stop database worker threads
+[SHUTDOWN] Calling first stop() to stop client transports
+20251106-02:44.27-879097(us) 33923 ! stop            (bench.cc:332):     jump out the while loop
+stop all erpc clients. set stop=false
+jump out the while loop
+20251106-02:44.27-879112(us) 33923 * Stop            (rrr_rpc_backend.cc:589): RrrRpcBackend::Stop: BEGIN - Setting stop flag
+20251106-02:44.27-879127(us) 33923 * Stop            (rrr_rpc_backend.cc:592): RrrRpcBackend::Stop: Waiting for event loop to exit...
+20251106-02:44.27-879137(us) 33923 * Stop            (rrr_rpc_backend.cc:608): RrrRpcBackend::Stop: Event loop exited successfully
+20251106-02:44.27-879150(us) 33923 * Stop            (rrr_rpc_backend.cc:612): RrrRpcBackend::Stop: Signaling 0 request queues to stop
+20251106-02:44.27-879161(us) 33923 * Stop            (rrr_rpc_backend.cc:620): RrrRpcBackend::Stop: Signaling 0 response queues to stop
+20251106-02:44.27-879175(us) 33923 * Stop            (rrr_rpc_backend.cc:631): RrrRpcBackend::Stop: Server cleanup deferred to destructor
+20251106-02:44.27-879183(us) 33923 * Stop            (rrr_rpc_backend.cc:634): RrrRpcBackend::Stop: Closing client connections
+20251106-02:44.27-879190(us) 33923 * Stop            (rrr_rpc_backend.cc:638): RrrRpcBackend::Stop: Found 0 client connections to close
+20251106-02:44.27-879197(us) 33923 * Stop            (rrr_rpc_backend.cc:658): RrrRpcBackend::Stop: Closed 0 client connections
+20251106-02:44.27-879214(us) 33923 * Stop            (rrr_rpc_backend.cc:670): RrrRpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+20251106-02:44.27-879225(us) 33923 * Stop            (rrr_rpc_backend.cc:673): RrrRpcBackend::Stop: END
+20251106-02:44.27-879234(us) 33923 * Stop            (rrr_rpc_backend.cc:589): RrrRpcBackend::Stop: BEGIN - Setting stop flag
+20251106-02:44.27-879240(us) 33923 * Stop            (rrr_rpc_backend.cc:592): RrrRpcBackend::Stop: Waiting for event loop to exit...
+20251106-02:44.27-879247(us) 33923 * Stop            (rrr_rpc_backend.cc:608): RrrRpcBackend::Stop: Event loop exited successfully
+20251106-02:44.27-879254(us) 33923 * Stop            (rrr_rpc_backend.cc:612): RrrRpcBackend::Stop: Signaling 0 request queues to stop
+20251106-02:44.27-879260(us) 33923 * Stop            (rrr_rpc_backend.cc:620): RrrRpcBackend::Stop: Signaling 0 response queues to stop
+20251106-02:44.27-879267(us) 33923 * Stop            (rrr_rpc_backend.cc:631): RrrRpcBackend::Stop: Server cleanup deferred to destructor
+20251106-02:44.27-879273(us) 33923 * Stop            (rrr_rpc_backend.cc:634): RrrRpcBackend::Stop: Closing client connections
+20251106-02:44.27-879280(us) 33923 * Stop            (rrr_rpc_backend.cc:638): RrrRpcBackend::Stop: Found 0 client connections to close
+20251106-02:44.27-879293(us) 33923 * Stop            (rrr_rpc_backend.cc:658): RrrRpcBackend::Stop: Closed 0 client connections
+20251106-02:44.27-879303(us) 33923 * Stop            (rrr_rpc_backend.cc:670): RrrRpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+20251106-02:44.27-879312(us) 33923 * Stop            (rrr_rpc_backend.cc:673): RrrRpcBackend::Stop: END
+[SHUTDOWN] First stop() completed
+[SHUTDOWN] Joining 2 worker threads
+[SHUTDOWN] Joining worker 0
+20251106-02:44.27-879400(us) 33923 * PrintStats      (rrr_rpc_backend.cc:679): RrrRpcBackend request stats: msg_size_req_sent: 0 bytes, counter: 0, avg: -nan
+20251106-02:44.27-879496(us) 33923 * PrintStats      (rrr_rpc_backend.cc:679): RrrRpcBackend request stats: msg_size_req_sent: 0 bytes, counter: 0, avg: -nan
+[SHUTDOWN] Worker 0 joined
+[SHUTDOWN] Joining worker 1
+[SHUTDOWN] Worker 1 joined
+[SHUTDOWN] All workers joined
+[SHUTDOWN] Calling stop_erpc_server()
+[STOP_SERVER] Stopping 2 server transports
+[STOP_SERVER] Stopping server transport 0
+20251106-02:44.28-879779(us) 33923 * Stop            (rrr_rpc_backend.cc:589): RrrRpcBackend::Stop: BEGIN - Setting stop flag
+20251106-02:44.28-879812(us) 33923 * Stop            (rrr_rpc_backend.cc:592): RrrRpcBackend::Stop: Waiting for event loop to exit...
+20251106-02:44.28-879848(us) 33923 * RunEventLoop    (rrr_rpc_backend.cc:573): RrrRpcBackend::RunEventLoop: Stop flag detected, exiting event loop
+20251106-02:44.28-879863(us) 33923 * RunEventLoop    (rrr_rpc_backend.cc:577): RrrRpcBackend::RunEventLoop: Exited cleanly
+20251106-02:44.28-879874(us) 33923 * erpc_server     (rpc_setup.cc:121): the erpc_server is terminated on shardIdx:0, alpha:0!
+20251106-02:44.28-889885(us) 33923 * Stop            (rrr_rpc_backend.cc:608): RrrRpcBackend::Stop: Event loop exited successfully
+20251106-02:44.28-889919(us) 33923 * Stop            (rrr_rpc_backend.cc:612): RrrRpcBackend::Stop: Signaling 0 request queues to stop
+20251106-02:44.28-889930(us) 33923 * Stop            (rrr_rpc_backend.cc:620): RrrRpcBackend::Stop: Signaling 0 response queues to stop
+20251106-02:44.28-889939(us) 33923 * Stop            (rrr_rpc_backend.cc:631): RrrRpcBackend::Stop: Server cleanup deferred to destructor
+20251106-02:44.28-889949(us) 33923 * Stop            (rrr_rpc_backend.cc:634): RrrRpcBackend::Stop: Closing client connections
+20251106-02:44.28-889957(us) 33923 * Stop            (rrr_rpc_backend.cc:638): RrrRpcBackend::Stop: Found 0 client connections to close
+20251106-02:44.28-889967(us) 33923 * Stop            (rrr_rpc_backend.cc:658): RrrRpcBackend::Stop: Closed 0 client connections
+20251106-02:44.28-889976(us) 33923 * Stop            (rrr_rpc_backend.cc:670): RrrRpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+20251106-02:44.28-889986(us) 33923 * Stop            (rrr_rpc_backend.cc:673): RrrRpcBackend::Stop: END
+[STOP_SERVER] Server transport 0 stopped
+[STOP_SERVER] Stopping server transport 1
+20251106-02:44.28-890011(us) 33923 * Stop            (rrr_rpc_backend.cc:589): RrrRpcBackend::Stop: BEGIN - Setting stop flag
+20251106-02:44.28-890022(us) 33923 * Stop            (rrr_rpc_backend.cc:592): RrrRpcBackend::Stop: Waiting for event loop to exit...
+20251106-02:44.28-890110(us) 33923 * RunEventLoop    (rrr_rpc_backend.cc:573): RrrRpcBackend::RunEventLoop: Stop flag detected, exiting event loop
+20251106-02:44.28-890142(us) 33923 * RunEventLoop    (rrr_rpc_backend.cc:577): RrrRpcBackend::RunEventLoop: Exited cleanly
+20251106-02:44.28-890156(us) 33923 * erpc_server     (rpc_setup.cc:121): the erpc_server is terminated on shardIdx:0, alpha:1!
+20251106-02:44.28-900093(us) 33923 * Stop            (rrr_rpc_backend.cc:608): RrrRpcBackend::Stop: Event loop exited successfully
+20251106-02:44.28-900117(us) 33923 * Stop            (rrr_rpc_backend.cc:612): RrrRpcBackend::Stop: Signaling 0 request queues to stop
+20251106-02:44.28-900129(us) 33923 * Stop            (rrr_rpc_backend.cc:620): RrrRpcBackend::Stop: Signaling 0 response queues to stop
+20251106-02:44.28-900140(us) 33923 * Stop            (rrr_rpc_backend.cc:631): RrrRpcBackend::Stop: Server cleanup deferred to destructor
+20251106-02:44.28-900150(us) 33923 * Stop            (rrr_rpc_backend.cc:634): RrrRpcBackend::Stop: Closing client connections
+20251106-02:44.28-900160(us) 33923 * Stop            (rrr_rpc_backend.cc:638): RrrRpcBackend::Stop: Found 0 client connections to close
+20251106-02:44.28-900171(us) 33923 * Stop            (rrr_rpc_backend.cc:658): RrrRpcBackend::Stop: Closed 0 client connections
+20251106-02:44.28-900183(us) 33923 * Stop            (rrr_rpc_backend.cc:670): RrrRpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+20251106-02:44.28-900196(us) 33923 * Stop            (rrr_rpc_backend.cc:673): RrrRpcBackend::Stop: END
+[STOP_SERVER] Server transport 1 stopped
+[STOP_SERVER] All server transports stopped
+[SHUTDOWN] stop_erpc_server() completed
+[SHUTDOWN] Calling second stop()
+20251106-02:44.28-900223(us) 33923 ! stop            (bench.cc:332):     stop all erpc clients. set stop=false
+[SHUTDOWN] Second stop() completed
+[SHUTDOWN] Calling do_txn_finish()
+[SHUTDOWN] do_txn_finish() completed
+--- n_commits per partition ---
+ par_id: 0, n_commits: 2115600
+ par_id: 1, n_commits: 2129740
+--- benchmark statistics ---
+runtime: 30.2182 sec
+memory delta: 2743.97 MB
+n_commits: 4245340
+latency_numer_us: 58170730
+latency_numer_us_remote: 0
+memory delta rate: 90.8051 MB/sec
+logical memory delta: 269.337 MB
+logical memory delta rate: 8.91308 MB/sec
+agg_nosync_throughput: 140489 ops/sec
+avg_nosync_per_core_throughput: 70244.7 ops/sec/core
+agg_throughput: 140489 ops/sec
+avg_per_core_throughput: 70244.7 ops/sec/core
+agg_persist_throughput: 140489 ops/sec
+avg_per_core_persist_throughput: 70244.7 ops/sec/core
+avg_latency: 0.0137023 ms
+avg_persist_latency: 0 ms
+agg_abort_rate: 20.2858 aborts/sec
+avg_per_core_abort_rate: 10.1429 aborts/sec/core
+  NewOrder_local_commit_latency: 0.0152526 ms
+  NewOrder_local_abort_latency: 0.0458191 ms
+  NewOrder_local_abort_ratio: 7.43032e-05
+  Payment_local_commit_latency: 0.00457756 ms
+  Payment_local_abort_latency: 0.0202379 ms
+  Payment_local_abort_ratio: 4.38198e-06
+  Delivery_local_commit_latency: 0.0638991 ms
+  Delivery_local_abort_latency: -nan ms
+  Delivery_local_abort_ratio: 0
+  OrderStatus_local_commit_latency: 0.00478816 ms
+  OrderStatus_local_abort_latency: -nan ms
+  OrderStatus_local_abort_ratio: 0
+  StockLevel_local_commit_latency: 0.0645172 ms
+  StockLevel_local_abort_latency: 0.0918903 ms
+  StockLevel_local_abort_ratio: 0.00272082
+  NewOrder_remote_ratio: 0 %
+  NewOrder_remote_abort_ratio: -nan %
+  NewOrder_remote_commit_latency: -nan ms
+  NewOrder_remote_abort_latency: -nan ms
+  Payment_remote_ratio: 0 %
+  Payment_remote_abort_ratio: -nan %
+  Payment_remote_commit_latency: -nan ms
+  Payment_remote_abort_latency: -nan ms
+--- system counters (for benchmark) ---
+--- perf counters (if enabled, for benchmark) ---
+--- allocator stats ---
+[allocator] ncpus=2
+[allocator] cpu=0 fully_faulted?=0 remaining=536870912 bytes
+[allocator] cpu=1 fully_faulted?=0 remaining=536870912 bytes
+---------------------------------------
+--- system counters for n_comits ---
+[STOP_SERVER] Stopping 2 server transports
+[STOP_SERVER] Stopping server transport 0
+20251106-02:44.28-900713(us) 33923 * Stop            (rrr_rpc_backend.cc:585): RrrRpcBackend::Stop: Already stopped, returning
+[STOP_SERVER] Server transport 0 stopped
+[STOP_SERVER] Stopping server transport 1
+20251106-02:44.28-900739(us) 33923 * Stop            (rrr_rpc_backend.cc:585): RrrRpcBackend::Stop: Already stopped, returning
+[STOP_SERVER] Server transport 1 stopped
+[STOP_SERVER] All server transports stopped
+
+# Exit code: 0

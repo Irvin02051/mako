@@ -100,6 +100,7 @@ class BenchmarkConfig {
       std::atomic<int> end_received_;
       std::atomic<int> end_received_leader_;
       std::atomic<int> replay_batch_;
+      int occ_mode_{0};
       
       // Watermark tracking for latency measurements
       std::vector<std::pair<uint32_t, uint32_t>> advanceWatermarkTracker_;
@@ -206,6 +207,9 @@ class BenchmarkConfig {
       int getReplayBatch() const { return replay_batch_.load(); }
       void setReplayBatch(int value) { replay_batch_.store(value); }
       void incrementReplayBatch() { replay_batch_.fetch_add(1); }
+
+      int getOccMode() const { return occ_mode_; }
+      void setOccMode(int mode) { occ_mode_ = mode; }
       
       // Getters and setters for watermark tracking
       std::vector<std::pair<uint32_t, uint32_t>>& getAdvanceWatermarkTracker() { return advanceWatermarkTracker_; }

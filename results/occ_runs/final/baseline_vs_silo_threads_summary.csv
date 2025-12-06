@@ -1,0 +1,7 @@
+threads,scenario,throughput,latency
+1,baseline,55124.1,0.0176208
+1,silo,56556.9,0.0171574
+2,baseline,78894.0,0.0247791
+2,silo,78279.2,0.0249685
+4,baseline,101847.0,0.0385486
+4,silo,100652.0,0.0390103

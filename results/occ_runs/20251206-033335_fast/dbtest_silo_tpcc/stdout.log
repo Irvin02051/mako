@@ -1,0 +1,414 @@
+# Command: ./build/dbtest -q config/mako_single_node.yml -N local_s0 -t 4 --occ-mode=2
+# Working dir: /home/irvin/mako
+20251106-03:34.12-881873(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.12-881939(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.12-881962(us) 51198 * handle_new_config_format (dbtest.cc:144):    Site local_s0: shard=0, replica_idx=0, is_leader=1, cluster=localhost
+allocator::Initialize()
+  hugepgsize: 2097152
+  use MADV_WILLNEED: 1
+  mmap() region [0x760581800000, 0x7605c1a00000)
+cpu0 owns [0x760581800000, 0x760591800000)
+cpu1 owns [0x760591800000, 0x7605a1800000)
+cpu2 owns [0x7605a1800000, 0x7605b1800000)
+cpu3 owns [0x7605b1800000, 0x7605c1800000)
+Database Benchmark:
+  pid: 51198
+settings:
+  num-cpus    : 4
+  num-threads : 4
+  shardIndex  : 0
+  paxos_proc_name  : localhost
+  nshards     : 1
+  is_micro    : 0
+  is_replicated : 0
+  var-encode  : yes
+  allocator   : jemalloc
+system properties:
+  tuple_prefetch          : no
+  btree_node_prefetch     : yes
+tpcc settings:
+  cross_partition_transactions : 1
+  read_only_snapshots          : 1
+  partition_locks              : 0
+  separate_tree_per_partition  : 1
+  new_order_remote_item_pct    : 1
+  new_order_fast_id_gen        : 1
+  uniform_item_dist            : 0
+  order_status_scan_hack       : 0
+  workload_mix                 : [45, 43, 4, 4, 4]
+new table is createded with name: customer_0, table-id: 1, on shard-server id:0
+new table is createded with name: customer_1, table-id: 2, on shard-server id:0
+new table is createded with name: customer_2, table-id: 3, on shard-server id:0
+new table is createded with name: customer_3, table-id: 4, on shard-server id:0
+new table is createded with name: customer_name_idx_0, table-id: 5, on shard-server id:0
+new table is createded with name: customer_name_idx_1, table-id: 6, on shard-server id:0
+new table is createded with name: customer_name_idx_2, table-id: 7, on shard-server id:0
+new table is createded with name: customer_name_idx_3, table-id: 8, on shard-server id:0
+new table is createded with name: district_0, table-id: 9, on shard-server id:0
+new table is createded with name: district_1, table-id: 10, on shard-server id:0
+new table is createded with name: district_2, table-id: 11, on shard-server id:0
+new table is createded with name: district_3, table-id: 12, on shard-server id:0
+new table is createded with name: history_0, table-id: 13, on shard-server id:0
+new table is createded with name: history_1, table-id: 14, on shard-server id:0
+new table is createded with name: history_2, table-id: 15, on shard-server id:0
+new table is createded with name: history_3, table-id: 16, on shard-server id:0
+new table is createded with name: new_order_0, table-id: 17, on shard-server id:0
+new table is createded with name: new_order_1, table-id: 18, on shard-server id:0
+new table is createded with name: new_order_2, table-id: 19, on shard-server id:0
+new table is createded with name: new_order_3, table-id: 20, on shard-server id:0
+new table is createded with name: oorder_0, table-id: 21, on shard-server id:0
+new table is createded with name: oorder_1, table-id: 22, on shard-server id:0
+new table is createded with name: oorder_2, table-id: 23, on shard-server id:0
+new table is createded with name: oorder_3, table-id: 24, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_0, table-id: 25, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_1, table-id: 26, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_2, table-id: 27, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_3, table-id: 28, on shard-server id:0
+new table is createded with name: order_line_0, table-id: 29, on shard-server id:0
+new table is createded with name: order_line_1, table-id: 30, on shard-server id:0
+new table is createded with name: order_line_2, table-id: 31, on shard-server id:0
+new table is createded with name: order_line_3, table-id: 32, on shard-server id:0
+new table is createded with name: stock_0, table-id: 33, on shard-server id:0
+new table is createded with name: stock_1, table-id: 34, on shard-server id:0
+new table is createded with name: stock_2, table-id: 35, on shard-server id:0
+new table is createded with name: stock_3, table-id: 36, on shard-server id:0
+new table is createded with name: stock_data_0, table-id: 37, on shard-server id:0
+new table is createded with name: stock_data_1, table-id: 38, on shard-server id:0
+new table is createded with name: stock_data_2, table-id: 39, on shard-server id:0
+new table is createded with name: stock_data_3, table-id: 40, on shard-server id:0
+new table is createded with name: warehouse_0, table-id: 41, on shard-server id:0
+new table is createded with name: warehouse_1, table-id: 42, on shard-server id:0
+new table is createded with name: warehouse_2, table-id: 43, on shard-server id:0
+new table is createded with name: warehouse_3, table-id: 44, on shard-server id:0
+new table is createded with name: item, table-id: 45, on shard-server id:0
+20251106-03:34.12-885652(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.12-885729(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.12-885794(us) 51198 [TRANSPORT] Using default: rrr
+* ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.12-885850(us) 51198 ! FastTransport   (fasttransport.cc:106): RRR transport disabled; falling back to eRPC backend
+20251106-03:34.12-886078(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:34.12-886202(us) 51198 ! FastTransport   (fasttransport.cc:106): RRR transport disabled; falling back to eRPC backend
+52:899897 INFOR: eRPC Nexus: Created with management UDP port 31009, hostname 127.0.0.1.
+52:901106 INFOR: eRPC Nexus: Created with management UDP port 31010, hostname 127.0.0.1.
+20251106-03:34.12-901676(us) 51198 * Initialize      (erpc_backend.cc:225): ErpcBackend initialized on 127.0.0.1:31009 (numa_node=0, phy_port=0)
+20251106-03:34.12-901713(us) 51198 * FastTransport   (fasttransport.cc:125): FastTransport initialized with eRPC backend on 127.0.0.1:31009
+20251106-03:34.12-902406(us) 51198 * Initialize      (erpc_backend.cc:225): ErpcBackend initialized on 127.0.0.1:31010 (numa_node=0, phy_port=0)
+20251106-03:34.12-902445(us) 51198 * FastTransport   (fasttransport.cc:125): FastTransport initialized with eRPC backend on 127.0.0.1:31010
+20251106-03:34.12-904872(us) 51198 ! run             (bench.cc:357):     # of loaders size:6
+start worker:19175
+[INFO] finished loading warehouse
+[INFO]   * average warehouse record length: 97 bytes
+PinToWarehouseId(): coreid=2 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=3 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=3 pinned to whse=2 (partid=1)
+PinToWarehouseId(): coreid=3 pinned to whse=3 (partid=2)
+PinToWarehouseId(): coreid=3 pinned to whse=4 (partid=3)
+[INFO] finished loading district
+[INFO]   * average district record length: 99 bytes
+[INFO] finished loading item
+[INFO]   * average item record length: 84.1739 bytes
+PinToWarehouseId(): coreid=2 pinned to whse=2 (partid=1)
+PinToWarehouseId(): coreid=2 pinned to whse=3 (partid=2)
+PinToWarehouseId(): coreid=2 pinned to whse=4 (partid=3)
+[INFO] finished loading stock
+[INFO]   * average stock record length: 8 bytes
+num batches: 30
+PinToWarehouseId(): coreid=5 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=4 pinned to whse=1 (partid=0)
+PinToWarehouseId(): coreid=4 pinned to whse=2 (partid=1)
+PinToWarehouseId(): coreid=4 pinned to whse=3 (partid=2)
+PinToWarehouseId(): coreid=5 pinned to whse=2 (partid=1)
+PinToWarehouseId(): coreid=4 pinned to whse=4 (partid=3)
+[INFO] finished loading order
+[INFO]   * average order_line record length: 11.2189 bytes
+[INFO]   * average oorder record length: 7.8414 bytes
+[INFO]   * average new_order record length: 12 bytes
+PinToWarehouseId(): coreid=5 pinned to whse=3 (partid=2)
+PinToWarehouseId(): coreid=5 pinned to whse=4 (partid=3)
+[INFO] finished loading customer
+[INFO]   * average customer record length: 153.931 bytes 
+timed region dataloading took 6795.39 ms
+DB size: 489.594 MB
+[0, 0, 0] txns persisted in loading phase
+20251106-03:34.19-700733(us) 51198 ! run             (bench.cc:410):     # of nthreads:4
+starting benchmark...
+--------------Finish loading data and wait for others completing load phase ------------
+tpcc: worker id 8 => warehouses [1, 2)
+tpcc: worker id 9 => warehouses [2, 3)
+tpcc: worker id 10 => warehouses [3, 4)
+tpcc: worker id 11 => warehouses [4, 5)
+No JEMALLOC_NO_RENAME
+No JEMALLOC_NO_RENAME
+No JEMALLOC_NO_RENAME
+20251106-03:34.19-707165(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-707232(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-707357(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-707386(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:34.19-707448(us) 51198 ! FastTransport   (fasttransport.cc:106): RRR transport disabled; falling back to eRPC backend
+20251106-03:34.19-707497(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-707552(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-707672(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-707713(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:34.19-707770(us) 51198 ! FastTransport   (fasttransport.cc:106): RRR transport disabled; falling back to eRPC backend
+No JEMALLOC_NO_RENAME
+20251106-03:34.19-709005(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-709043(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-709157(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-709183(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:34.19-709225(us) 51198 ! FastTransport   (fasttransport.cc:106): RRR transport disabled; falling back to eRPC backend
+20251106-03:34.19-710566(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-710623(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-710749(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-710778(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:34.19-710827(us) 51198 ! FastTransport   (fasttransport.cc:106): RRR transport disabled; falling back to eRPC backend
+59:750843 INFOR: eRPC Nexus: Created with management UDP port 31002, hostname 127.0.0.1.
+59:750908 INFOR: eRPC Nexus: Created with management UDP port 31001, hostname 127.0.0.1.
+59:751032 INFOR: eRPC Nexus: Created with management UDP port 31003, hostname 127.0.0.1.
+20251106-03:34.19-753197(us) 51198 * Initialize      (erpc_backend.cc:225): ErpcBackend initialized on 127.0.0.1:31001 (numa_node=0, phy_port=0)
+59:753321 INFOR: eRPC Nexus: Created with management UDP port 31000, hostname 127.0.0.1.
+20251106-03:34.19-753343(us) 51198 * FastTransport   (fasttransport.cc:125): FastTransport initialized with eRPC backend on 127.0.0.1:31001
+20251106-03:34.19-754608(us) 51198 * Initialize      (erpc_backend.cc:225): ErpcBackend initialized on 127.0.0.1:31002 (numa_node=0, phy_port=0)
+20251106-03:34.19-754638(us) 51198 * FastTransport   (fasttransport.cc:125): FastTransport initialized with eRPC backend on 127.0.0.1:31002
+20251106-03:34.19-754831(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-754883(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-755170(us) 51198 * Initialize      (erpc_backend.cc:225): ErpcBackend initialized on 127.0.0.1:31000 (numa_node=0, phy_port=0)
+20251106-03:34.19-755193(us) 51198 * FastTransport   (fasttransport.cc:125): FastTransport initialized with eRPC backend on 127.0.0.1:31000
+20251106-03:34.19-755333(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-755368(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-756448(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-756803(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-757263(us) 51198 * Initialize      (erpc_backend.cc:225): ErpcBackend initialized on 127.0.0.1:31003 (numa_node=0, phy_port=0)
+20251106-03:34.19-757646(us) 51198 * FastTransport   (fasttransport.cc:125): FastTransport initialized with eRPC backend on 127.0.0.1:31003
+20251106-03:34.19-758261(us) 51198 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:34.19-758613(us) 51198 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:34.19-765334(us) 51198 ! run             (bench.cc:461):     start the running time, runTime:30
+20251106-03:34.19-765921(us) 51198 ! run             (bench.cc:473):     runtime time left:30000 ms, bool:1
+20251106-03:34.20-778557(us) 51198 ! run             (bench.cc:473):     runtime time left:29000 ms, bool:1
+20251106-03:34.21-785056(us) 51198 ! run             (bench.cc:473):     runtime time left:28000 ms, bool:1
+20251106-03:34.22-790403(us) 51198 ! run             (bench.cc:473):     runtime time left:27000 ms, bool:1
+20251106-03:34.23-800721(us) 51198 ! run             (bench.cc:473):     runtime time left:26000 ms, bool:1
+20251106-03:34.24-808267(us) 51198 ! run             (bench.cc:473):     runtime time left:25000 ms, bool:1
+20251106-03:34.25-817437(us) 51198 ! run             (bench.cc:473):     runtime time left:24000 ms, bool:1
+20251106-03:34.26-824625(us) 51198 ! run             (bench.cc:473):     runtime time left:23000 ms, bool:1
+20251106-03:34.27-830554(us) 51198 ! run             (bench.cc:473):     runtime time left:22000 ms, bool:1
+20251106-03:34.28-836983(us) 51198 ! run             (bench.cc:473):     runtime time left:21000 ms, bool:1
+20251106-03:34.29-847910(us) 51198 ! run             (bench.cc:473):     runtime time left:20000 ms, bool:1
+20251106-03:34.30-858226(us) 51198 ! run             (bench.cc:473):     runtime time left:19000 ms, bool:1
+20251106-03:34.31-872263(us) 51198 ! run             (bench.cc:473):     runtime time left:18000 ms, bool:1
+20251106-03:34.32-888265(us) 51198 ! run             (bench.cc:473):     runtime time left:17000 ms, bool:1
+20251106-03:34.33-898407(us) 51198 ! run             (bench.cc:473):     runtime time left:16000 ms, bool:1
+20251106-03:34.34-905920(us) 51198 ! run             (bench.cc:473):     runtime time left:15000 ms, bool:1
+20251106-03:34.35-912408(us) 51198 ! run             (bench.cc:473):     runtime time left:14000 ms, bool:1
+20251106-03:34.36-923593(us) 51198 ! run             (bench.cc:473):     runtime time left:13000 ms, bool:1
+20251106-03:34.37-940961(us) 51198 ! run             (bench.cc:473):     runtime time left:12000 ms, bool:1
+20251106-03:34.38-952058(us) 51198 ! run             (bench.cc:473):     runtime time left:11000 ms, bool:1
+20251106-03:34.39-958923(us) 51198 ! run             (bench.cc:473):     runtime time left:10000 ms, bool:1
+20251106-03:34.40-971911(us) 51198 ! run             (bench.cc:473):     runtime time left:9000 ms, bool:1
+20251106-03:34.41-982939(us) 51198 ! run             (bench.cc:473):     runtime time left:8000 ms, bool:1
+20251106-03:34.42-988990(us) 51198 ! run             (bench.cc:473):     runtime time left:7000 ms, bool:1
+20251106-03:34.43-994656(us) 51198 ! run             (bench.cc:473):     runtime time left:6000 ms, bool:1
+20251106-03:34.45-4115(us) 51198 ! run             (bench.cc:473):     runtime time left:5000 ms, bool:1
+20251106-03:34.46-15578(us) 51198 ! run             (bench.cc:473):     runtime time left:4000 ms, bool:1
+20251106-03:34.47-23525(us) 51198 ! run             (bench.cc:473):     runtime time left:3000 ms, bool:1
+20251106-03:34.48-36838(us) 51198 ! run             (bench.cc:473):     runtime time left:2000 ms, bool:1
+20251106-03:34.49-48485(us) 51198 ! run             (bench.cc:473):     runtime time left:1000 ms, bool:1
+20251106-03:34.50-63057(us) 51198 ! run             (bench.cc:483):     runtime_plus:0
+[SHUTDOWN] Setting running=false to stop database worker threads
+[SHUTDOWN] Calling first stop() to stop client transports
+20251106-03:34.50-63116(us) 51198 ! stop            (bench.cc:332):     stop all erpc clients. set stop=false
+20251106-03:34.50-63130(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+jump out the while loop
+20251106-03:34.50-63148(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+jump out the while loop
+20251106-03:34.50-63161(us) 51198 * PrintStats      (erpc_backend.cc:620): ErpcBackend request stats: msg_size_req_sent: 0 bytes, counter: 0, avg: -nan
+20251106-03:34.50-63184(us) 51198 * Stop            (erpc_backend.cc:613): jump out the while loop
+ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+20251106-03:34.50-63219(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+[SHUTDOWN] First stop() completed
+[SHUTDOWN] Joining 4 worker threads
+[SHUTDOWN] Joining worker 0
+20251106-03:34.50-63267(us) 51198 * PrintStats      (erpc_backend.cc:620): ErpcBackend request stats: msg_size_req_sent: 0 bytes, counter: 0, avg: -nan
+jump out the while loop
+20251106-03:34.50-63303(us) 51198 * PrintStats      (erpc_backend.cc:620): ErpcBackend request stats: msg_size_req_sent: 0 bytes, counter: 0, avg: -nan
+20251106-03:34.50-63358(us) 51198 * PrintStats      (erpc_backend.cc:620): ErpcBackend request stats: msg_size_req_sent: 0 bytes, counter: 0, avg: -nan
+[SHUTDOWN] Worker 0 joined
+[SHUTDOWN] Joining worker 1
+[SHUTDOWN] Worker 1 joined
+[SHUTDOWN] Joining worker 2
+[SHUTDOWN] Worker 2 joined
+[SHUTDOWN] Joining worker 3
+[SHUTDOWN] Worker 3 joined
+[SHUTDOWN] All workers joined
+[SHUTDOWN] Calling stop_erpc_server()
+[STOP_SERVER] Stopping 2 server transports
+[STOP_SERVER] Stopping server transport 0
+20251106-03:34.51-63961(us) 51198 * erpc_server     (rpc_setup.cc:121): the erpc_server is terminated on shardIdx:0, alpha:0!
+20251106-03:34.51-64004(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+[STOP_SERVER] Server transport 0 stopped
+[STOP_SERVER] Stopping server transport 1
+20251106-03:34.51-64032(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+[STOP_SERVER] Server transport 1 stopped
+[STOP_SERVER] All server transports stopped
+[SHUTDOWN] stop_erpc_server() completed
+[SHUTDOWN] Calling second stop()
+20251106-03:34.51-64081(us) 51198 ! stop            (bench.cc:332):     stop all erpc clients. set stop=false
+[SHUTDOWN] Second stop() completed
+[SHUTDOWN] Calling do_txn_finish()
+[SHUTDOWN] do_txn_finish() completed
+--- n_commits per partition ---
+ par_id: 0, n_commits: 718707
+ par_id: 1, n_commits: 699995
+ par_id: 2, n_commits: 746891
+ par_id: 3, n_commits: 884043
+20251106-03:34.51-64174(us) 51198 * erpc_server     (rpc_setup.cc:121): the erpc_server is terminated on shardIdx:0, alpha:1!
+--- benchmark statistics ---
+runtime: 30.2988 sec
+memory delta: 2025.32 MB
+n_commits: 3049636
+latency_numer_us: 118967223
+latency_numer_us_remote: 0
+memory delta rate: 66.8447 MB/sec
+logical memory delta: 193.427 MB
+logical memory delta rate: 6.38397 MB/sec
+agg_nosync_throughput: 100652 ops/sec
+avg_nosync_per_core_throughput: 25163 ops/sec/core
+agg_throughput: 100652 ops/sec
+avg_per_core_throughput: 25163 ops/sec/core
+agg_persist_throughput: 100652 ops/sec
+avg_per_core_persist_throughput: 25163 ops/sec/core
+avg_latency: 0.0390103 ms
+avg_persist_latency: 0 ms
+agg_abort_rate: 15.0831 aborts/sec
+avg_per_core_abort_rate: 3.77077 aborts/sec/core
+  NewOrder_local_commit_latency: 0.0420579 ms
+  NewOrder_local_abort_latency: 0.652165 ms
+  NewOrder_local_abort_ratio: 9.69238e-05
+  Payment_local_commit_latency: 0.0132097 ms
+  Payment_local_abort_latency: 0.878269 ms
+  Payment_local_abort_ratio: 8.38626e-06
+  Delivery_local_commit_latency: 0.185522 ms
+  Delivery_local_abort_latency: -nan ms
+  Delivery_local_abort_ratio: 0
+  OrderStatus_local_commit_latency: 0.0131964 ms
+  OrderStatus_local_abort_latency: -nan ms
+  OrderStatus_local_abort_ratio: 0
+  StockLevel_local_commit_latency: 0.172915 ms
+  StockLevel_local_abort_latency: 0.859266 ms
+  StockLevel_local_abort_ratio: 0.00256842
+  NewOrder_remote_ratio: 0 %
+  NewOrder_remote_abort_ratio: -nan %
+  NewOrder_remote_commit_latency: -nan ms
+  NewOrder_remote_abort_latency: -nan ms
+  Payment_remote_ratio: 0 %
+  Payment_remote_abort_ratio: -nan %
+  Payment_remote_commit_latency: -nan ms
+  Payment_remote_abort_latency: -nan ms
+--- system counters (for benchmark) ---
+allocator_arena0_allocation: count=0
+allocator_arena0_deallocation: count=0
+allocator_arena10_allocation: count=0
+allocator_arena10_deallocation: count=0
+allocator_arena11_allocation: count=0
+allocator_arena11_deallocation: count=0
+allocator_arena12_allocation: count=0
+allocator_arena12_deallocation: count=0
+allocator_arena13_allocation: count=0
+allocator_arena13_deallocation: count=0
+allocator_arena14_allocation: count=0
+allocator_arena14_deallocation: count=0
+allocator_arena15_allocation: count=0
+allocator_arena15_deallocation: count=0
+allocator_arena16_allocation: count=0
+allocator_arena16_deallocation: count=0
+allocator_arena17_allocation: count=0
+allocator_arena17_deallocation: count=0
+allocator_arena18_allocation: count=0
+allocator_arena18_deallocation: count=0
+allocator_arena19_allocation: count=0
+allocator_arena19_deallocation: count=0
+allocator_arena1_allocation: count=0
+allocator_arena1_deallocation: count=0
+allocator_arena20_allocation: count=0
+allocator_arena20_deallocation: count=0
+allocator_arena21_allocation: count=0
+allocator_arena21_deallocation: count=0
+allocator_arena22_allocation: count=0
+allocator_arena22_deallocation: count=0
+allocator_arena23_allocation: count=0
+allocator_arena23_deallocation: count=0
+allocator_arena24_allocation: count=0
+allocator_arena24_deallocation: count=0
+allocator_arena25_allocation: count=0
+allocator_arena25_deallocation: count=0
+allocator_arena26_allocation: count=0
+allocator_arena26_deallocation: count=0
+allocator_arena27_allocation: count=0
+allocator_arena27_deallocation: count=0
+allocator_arena28_allocation: count=0
+allocator_arena28_deallocation: count=0
+allocator_arena29_allocation: count=0
+allocator_arena29_deallocation: count=0
+allocator_arena2_allocation: count=0
+allocator_arena2_deallocation: count=0
+allocator_arena30_allocation: count=0
+allocator_arena30_deallocation: count=0
+allocator_arena31_allocation: count=0
+allocator_arena31_deallocation: count=0
+allocator_arena3_allocation: count=0
+allocator_arena3_deallocation: count=0
+allocator_arena4_allocation: count=0
+allocator_arena4_deallocation: count=0
+allocator_arena5_allocation: count=0
+allocator_arena5_deallocation: count=0
+allocator_arena6_allocation: count=0
+allocator_arena6_deallocation: count=0
+allocator_arena7_allocation: count=0
+allocator_arena7_deallocation: count=0
+allocator_arena8_allocation: count=0
+allocator_arena8_deallocation: count=0
+allocator_arena9_allocation: count=0
+allocator_arena9_deallocation: count=0
+allocator_large_allocation: count=0
+allocator_total_region_usage_bytes: count=0
+avg_abort_spins: count=0, max=0, avg=-nan
+avg_cust_name_idx_scan_size: count=0, max=0, avg=-nan
+avg_gc_reaper_queue_len: count=0, max=0, avg=-nan
+avg_max_unordered_map_chain_length: count=0, max=0, avg=-nan
+avg_rcu_delete_queue_len: count=0, max=0, avg=-nan
+avg_rcu_local_delete_queue_len: count=0, max=0, avg=-nan
+avg_rcu_sync_try_release: count=0, max=0, avg=-nan
+avg_time_inbetween_allocator_releases_usec: count=0, max=0, avg=-nan
+avg_time_inbetween_rcu_epochs_usec: count=0, max=0, avg=-nan
+rcu::delete_entry_px_group_creates: count=320
+rcu_deletes: count=0
+rcu_frees: count=0
+rcu_incomplete_local_reaps: count=0
+rcu_local_reaps: count=0
+rcu_loop_reaps: count=0
+stock_level_loop_join_lookups: count=121861, max=255, avg=196.61
+tpcc_cross_partition_new_order_txns: count=130842
+tpcc_cross_partition_payment_txns: count=197329
+--- perf counters (if enabled, for benchmark) ---
+--- allocator stats ---
+[allocator] ncpus=4
+[allocator] cpu=0 fully_faulted?=0 remaining=268435456 bytes
+[allocator] cpu=1 fully_faulted?=0 remaining=268435456 bytes
+[allocator] cpu=2 fully_faulted?=0 remaining=268435456 bytes
+[allocator] cpu=3 fully_faulted?=0 remaining=268435456 bytes
+---------------------------------------
+--- system counters for n_comits ---
+[STOP_SERVER] Stopping 2 server transports
+[STOP_SERVER] Stopping server transport 0
+20251106-03:34.51-65418(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+[STOP_SERVER] Server transport 0 stopped
+[STOP_SERVER] Stopping server transport 1
+20251106-03:34.51-65449(us) 51198 * Stop            (erpc_backend.cc:613): ErpcBackend stats: msg_size_resp_sent: 0 bytes, counter: 0, avg: -nan
+[STOP_SERVER] Server transport 1 stopped
+[STOP_SERVER] All server transports stopped
+
+# Exit code: 0

@@ -1,0 +1,72 @@
+==========================================
+Batch Validation Stress Test
+==========================================
+Threads: 4
+Transactions per thread: 2000
+Total transactions: 8000
+
+✗ Batch validation: DISABLED
+
+20251101-02:20.19-618597(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-618983(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-619328(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-619631(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31000 (listening on 0.0.0.0:31000)
+20251101-02:20.19-619656(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31000
+20251101-02:20.19-620002(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+new table is createded with name: stress_table_0, table-id: 1, on shard-server id:0
+20251101-02:20.19-620473(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-620795(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-621139(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31001 (listening on 0.0.0.0:31001)
+20251101-02:20.19-621169(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31001
+20251101-02:20.19-621520(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+new table is createded with name: stress_table_1, table-id: 2, on shard-server id:0
+20251101-02:20.19-622281(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-622705(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-622948(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31002 (listening on 0.0.0.0:31002)
+20251101-02:20.19-622979(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31002
+20251101-02:20.19-623241(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+new table is createded with name: stress_table_2, table-id: 3, on shard-server id:0
+20251101-02:20.19-623557(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-623787(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-623934(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31003 (listening on 0.0.0.0:31003)
+20251101-02:20.19-623956(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31003
+20251101-02:20.19-624179(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+new table is createded with name: stress_table_3, table-id: 4, on shard-server id:0
+20251101-02:20.19-625960(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-626323(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-626687(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31004 (listening on 0.0.0.0:31004)
+20251101-02:20.19-626726(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31004
+20251101-02:20.19-626943(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-627067(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-627432(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-627922(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31005 (listening on 0.0.0.0:31005)
+20251101-02:20.19-627962(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31005
+20251101-02:20.19-628337(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-628675(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-629162(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-629388(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31006 (listening on 0.0.0.0:31006)
+20251101-02:20.19-629411(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31006
+20251101-02:20.19-629611(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-629828(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+20251101-02:20.19-630043(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+[TRANSPORT] Using default: rrr
+20251101-02:20.19-630554(us) 14646 * Initialize      (rrr_rpc_backend.cc:85): RrrRpcBackend initialized on 127.0.0.1:31007 (listening on 0.0.0.0:31007)
+20251101-02:20.19-630602(us) 14646 * FastTransport   (fasttransport.cc:116): FastTransport initialized with rrr/rpc backend on 127.0.0.1:31007
+20251101-02:20.19-631004(us) 14646 * ParseOldFormat  (configuration.cc:66): Using old configuration format
+==========================================
+Results
+==========================================
+Duration: 8 ms (0.008 s)
+Committed: 7864
+Aborted: 136
+Total: 8000
+Abort Rate: 1.7%
+Throughput: 983000 txns/sec
+

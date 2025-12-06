@@ -12,7 +12,9 @@
 #include "lib/fasttransport.h"
 #include "lib/common.h"
 #include "lib/erpc_backend.h"
+#ifndef MAKO_DISABLE_RRR
 #include "lib/rrr_rpc_backend.h"
+#endif
 
 #include <google/protobuf/message.h>
 #include <event2/event.h>
@@ -95,9 +97,16 @@ FastTransport::FastTransport(std::string file,
             backend_ = new mako::ErpcBackend(config_, shardIdx, id, cluster);
             break;
 
+#ifndef MAKO_DISABLE_RRR
         case mako::TransportType::RRR_RPC:
             backend_ = new mako::RrrRpcBackend(config_, shardIdx, id, cluster);
             break;
+#else
+        case mako::TransportType::RRR_RPC:
+            Warning("RRR transport disabled; falling back to eRPC backend");
+            backend_ = new mako::ErpcBackend(config_, shardIdx, id, cluster);
+            break;
+#endif
 
         default:
             Panic("Unknown transport type");
@@ -243,10 +252,12 @@ void FastTransport::SetHelperQueues(const std::unordered_map<uint16_t, mako::Hel
         erpc_backend->SetHelperQueues(queues);
     }
     // For rrr/rpc backend
+#ifndef MAKO_DISABLE_RRR
     else if (backend_->GetType() == mako::TransportType::RRR_RPC) {
         auto* rrr_backend = static_cast<mako::RrrRpcBackend*>(backend_);
         rrr_backend->SetHelperQueues(queues);
     }
+#endif
 }
 
 void FastTransport::SetHelperQueuesResponse(const std::unordered_map<uint16_t, mako::HelperQueue*>& queues)
@@ -259,10 +270,12 @@ void FastTransport::SetHelperQueuesResponse(const std::unordered_map<uint16_t, m
         erpc_backend->SetHelperQueuesResponse(queues);
     }
     // For rrr/rpc backend
+#ifndef MAKO_DISABLE_RRR
     else if (backend_->GetType() == mako::TransportType::RRR_RPC) {
         auto* rrr_backend = static_cast<mako::RrrRpcBackend*>(backend_);
         rrr_backend->SetHelperQueuesResponse(queues);
     }
+#endif
 }
 
 mako::HelperQueue* FastTransport::GetHelperQueue(uint16_t id)
@@ -277,12 +290,14 @@ mako::HelperQueue* FastTransport::GetHelperQueue(uint16_t id)
         return (it != queues.end()) ? it->second : nullptr;
     }
     // For rrr/rpc backend
+#ifndef MAKO_DISABLE_RRR
     else if (backend_->GetType() == mako::TransportType::RRR_RPC) {
         auto* rrr_backend = static_cast<mako::RrrRpcBackend*>(backend_);
         const auto& queues = rrr_backend->GetHelperQueues();
         auto it = queues.find(id);
         return (it != queues.end()) ? it->second : nullptr;
     }
+#endif
 
     return nullptr;
 }
@@ -299,12 +314,14 @@ mako::HelperQueue* FastTransport::GetHelperQueueResponse(uint16_t id)
         return (it != queues.end()) ? it->second : nullptr;
     }
     // For rrr/rpc backend
+#ifndef MAKO_DISABLE_RRR
     else if (backend_->GetType() == mako::TransportType::RRR_RPC) {
         auto* rrr_backend = static_cast<mako::RrrRpcBackend*>(backend_);
         const auto& queues = rrr_backend->GetHelperQueuesResponse();
         auto it = queues.find(id);
         return (it != queues.end()) ? it->second : nullptr;
     }
+#endif
 
     return nullptr;
 }

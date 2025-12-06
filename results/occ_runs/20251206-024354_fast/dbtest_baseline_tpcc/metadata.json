@@ -1,0 +1,32 @@
+{
+  "name": "dbtest_baseline_tpcc",
+  "description": "Baseline dbtest TPCC run (sequential validation) using default config.",
+  "mode": "fast",
+  "command_template": "./build/dbtest -q config/mako_single_node.yml -N local_s0 -t {threads}",
+  "command": [
+    "./build/dbtest",
+    "-q",
+    "config/mako_single_node.yml",
+    "-N",
+    "local_s0",
+    "-t",
+    "2"
+  ],
+  "placeholders": {
+    "threads": 2
+  },
+  "env": {
+    "MAKO_ENABLE_BATCH_VALIDATION": "0",
+    "DBTEST_EXIT_AFTER_SECS": "5"
+  },
+  "workdir": "/home/irvin/mako",
+  "timestamp": "20251206-024354",
+  "dry_run": false,
+  "metrics": {
+    "runtime_seconds": 30.2182,
+    "n_commits": 2115600.0,
+    "agg_throughput_tps": 140489.0,
+    "agg_abort_rate_per_sec": 20.2858,
+    "avg_latency_ms": 0.0137023
+  }
+}

@@ -1,12 +1,210 @@
 #ifndef _NDB_TXN_IMPL_H_
 #define _NDB_TXN_IMPL_H_
 
+#include <atomic>
+
 #include "txn.h"
 #include "lockguard.h"
+#include "benchmarks/benchmark_config.h"
 #ifdef ENABLE_BATCH_VALIDATION
 #include "txn_occ_batch_validation.h"
 #include <cstdlib>
 #endif
+
+namespace mako {
+
+class SiloValidator {
+ public:
+  static inline bool Enabled() {
+    return BenchmarkConfig::getInstance().getOccMode() == 2;
+  }
+
+  template <template <typename> class Protocol, typename Traits>
+  static bool Commit(transaction<Protocol, Traits>* txn, bool doThrow) {
+    return CommitImpl(txn, doThrow);
+  }
+
+ private:
+  template <template <typename> class Protocol, typename Traits>
+  static bool CommitImpl(transaction<Protocol, Traits>* txn, bool doThrow) {
+    typedef transaction<Protocol, Traits> TxnType;
+    typedef typename TxnType::dbtuple_write_info_vec write_vec;
+    write_vec write_dbtuples;
+    std::pair<bool, typename TxnType::tid_t> commit_tid(false, 0);
+
+    auto abort_cleanup = [&](bool notify_finish) {
+      for (auto it = write_dbtuples.begin(); it != write_dbtuples.end(); ++it) {
+        if (it->is_locked()) {
+          if (it->is_insert()) {
+            txn->cleanup_inserted_tuple_marker(
+                it->tuple.get(),
+                it->entry->get_key(),
+                it->entry->get_btree());
+          }
+          it->tuple->unlock();
+        }
+      }
+      txn->state = transaction_base::TXN_ABRT;
+      if (notify_finish && commit_tid.first) {
+        txn->cast()->on_tid_finish(commit_tid.second);
+      }
+      txn->clear();
+    };
+
+    switch (txn->state) {
+    case transaction_base::TXN_EMBRYO:
+    case transaction_base::TXN_ACTIVE:
+      break;
+    case transaction_base::TXN_COMMITED:
+      return true;
+    case transaction_base::TXN_ABRT:
+      return false;
+    }
+
+    if (!txn->write_set.empty()) {
+      typename TxnType::write_set_map::iterator it = txn->write_set.begin();
+      typename TxnType::write_set_map::iterator it_end = txn->write_set.end();
+      for (size_t pos = 0; it != it_end; ++it, ++pos) {
+        write_dbtuples.emplace_back(it->get_tuple(), &(*it), it->is_insert(), pos);
+      }
+    }
+
+    INVARIANT(!txn->is_snapshot() || txn->read_set.empty());
+    INVARIANT(!txn->is_snapshot() || txn->write_set.empty());
+    INVARIANT(!txn->is_snapshot() || txn->absent_set.empty());
+
+    if (!txn->is_snapshot() && !write_dbtuples.empty()) {
+      write_dbtuples.sort();
+      typename write_vec::iterator it = write_dbtuples.begin();
+      typename write_vec::iterator it_end = write_dbtuples.end();
+      transaction_base::dbtuple_write_info *last_px = nullptr;
+      bool inserted_last_run = false;
+      for (; it != it_end; last_px = &(*it), ++it) {
+        if (likely(last_px && last_px->tuple != it->tuple)) {
+          if (unlikely(!txn->handle_last_tuple_in_group(*last_px, inserted_last_run))) {
+            txn->abort_trap(transaction_base::ABORT_REASON_WRITE_NODE_INTERFERENCE);
+            abort_cleanup(false);
+            if (doThrow)
+              throw transaction_abort_exception(txn->reason);
+            return false;
+          }
+          inserted_last_run = false;
+        }
+        if (it->is_insert()) {
+          it->entry->set_do_write();
+          inserted_last_run = true;
+        } else {
+          INVARIANT(!it->is_locked());
+        }
+      }
+      if (likely(last_px) &&
+          unlikely(!txn->handle_last_tuple_in_group(*last_px, inserted_last_run))) {
+        txn->abort_trap(transaction_base::ABORT_REASON_WRITE_NODE_INTERFERENCE);
+        abort_cleanup(false);
+        if (doThrow)
+          throw transaction_abort_exception(txn->reason);
+        return false;
+      }
+      commit_tid.first = true;
+      commit_tid.second = NextCommitTs<TxnType>();
+    }
+
+    if (!txn->is_snapshot() && !txn->read_set.empty()) {
+      typename TxnType::read_set_map::iterator it     = txn->read_set.begin();
+      typename TxnType::read_set_map::iterator it_end = txn->read_set.end();
+      for (; it != it_end; ++it) {
+        const bool found =
+            TxnType::sorted_dbtuples_contains(write_dbtuples, it->get_tuple());
+        if (likely(found ?
+              it->get_tuple()->is_latest_version(it->get_tid()) :
+              it->get_tuple()->stable_is_latest_version(it->get_tid())))
+          continue;
+        txn->abort_trap(transaction_base::ABORT_REASON_READ_NODE_INTEREFERENCE);
+        abort_cleanup(true);
+        if (doThrow)
+          throw transaction_abort_exception(txn->reason);
+        return false;
+      }
+    }
+
+    if (!txn->is_snapshot() && !txn->absent_set.empty()) {
+      typename TxnType::absent_set_map::iterator it     = txn->absent_set.begin();
+      typename TxnType::absent_set_map::iterator it_end = txn->absent_set.end();
+      for (; it != it_end; ++it) {
+        const uint64_t v = concurrent_btree::ExtractVersionNumber(it->first);
+        if (unlikely(v != it->second.version)) {
+          txn->abort_trap(transaction_base::ABORT_REASON_NODE_SCAN_READ_VERSION_CHANGED);
+          abort_cleanup(true);
+          if (doThrow)
+            throw transaction_abort_exception(txn->reason);
+          return false;
+        }
+      }
+    }
+
+    if (!txn->is_snapshot() && !write_dbtuples.empty()) {
+      typename TxnType::write_set_map::iterator it     = txn->write_set.begin();
+      typename TxnType::write_set_map::iterator it_end = txn->write_set.end();
+      for (; it != it_end; ++it) {
+        if (unlikely(!it->do_write()))
+          continue;
+        dbtuple * const tuple = it->get_tuple();
+        if (it->is_insert()) {
+          tuple->version = commit_tid.second;
+        } else {
+          tuple->prefetch();
+          const dbtuple::write_record_ret ret =
+            tuple->write_record_at(
+                txn->cast(), commit_tid.second,
+                it->get_value(), it->get_writer());
+          bool unlock_head = false;
+          if (unlikely(ret.head_ != tuple)) {
+            INVARIANT(ret.rest_ == tuple);
+            ret.head_->lock(true);
+            unlock_head = true;
+            typename concurrent_btree::value_type old_v = 0;
+            if (it->get_btree()->insert(
+                  varkey(it->get_key()),
+                  (typename concurrent_btree::value_type) ret.head_,
+                  &old_v, NULL))
+              INVARIANT(false);
+            INVARIANT(old_v == (typename concurrent_btree::value_type) tuple);
+          }
+          if (unlikely(ret.rest_))
+            txn->cast()->on_dbtuple_spill(ret.head_, ret.rest_);
+          if (!it->get_value())
+            txn->cast()->on_logical_delete(ret.head_, it->get_key(), it->get_btree());
+          if (unlikely(unlock_head))
+            ret.head_->unlock();
+        }
+      }
+      for (typename write_vec::iterator it = write_dbtuples.begin();
+           it != write_dbtuples.end(); ++it) {
+        if (it->is_locked())
+          it->tuple->unlock();
+      }
+    }
+
+    txn->state = transaction_base::TXN_COMMITED;
+    if (commit_tid.first)
+      txn->cast()->on_tid_finish(commit_tid.second);
+    txn->clear();
+    return true;
+  }
+
+  template <typename TxnType>
+  static typename TxnType::tid_t NextCommitTs() {
+    return static_cast<typename TxnType::tid_t>(
+        GlobalCommitCounter().fetch_add(1, std::memory_order_relaxed));
+  }
+
+  static std::atomic<uint64_t> &GlobalCommitCounter() {
+    static std::atomic<uint64_t> counter{1};
+    return counter;
+  }
+};
+
+} // namespace mako
 
 // base definitions
 
@@ -236,6 +434,9 @@ template <template <typename> class Protocol, typename Traits>
 bool
 transaction<Protocol, Traits>::commit(bool doThrow)
 {
+  if (mako::SiloValidator::Enabled()) {
+    return mako::SiloValidator::Commit(this, doThrow);
+  }
 #ifdef TUPLE_MAGIC
   try {
 #endif

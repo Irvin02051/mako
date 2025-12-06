@@ -23,12 +23,13 @@ static void parse_command_line_args(int argc,
       {"paxos-proc-name"            , required_argument , 0                          , 'P'} ,
       {"site-name"                  , required_argument , 0                          , 'N'} ,
       {"local-shards"               , required_argument , 0                          , 'L'} ,
+      {"occ-mode"                   , required_argument , 0                          , 'O'} ,
       {"is-micro"                   , no_argument       , &is_micro                  ,   1} ,
       {"is-replicated"              , no_argument       , &is_replicated             ,   1} ,
       {0, 0, 0, 0}
     };
     int option_index = 0;
-    int c = getopt_long(argc, argv, "t:g:q:F:P:N:L:", long_options, &option_index);
+    int c = getopt_long(argc, argv, "t:g:q:F:P:N:L:O:", long_options, &option_index);
     if (c == -1)
       break;
 
@@ -65,6 +66,18 @@ static void parse_command_line_args(int argc,
 
     case 'L':
       local_shards_str = string(optarg);
+      break;
+
+    case 'O': {
+      auto& config = BenchmarkConfig::getInstance();
+      char* end = nullptr;
+      long mode = strtol(optarg, &end, 10);
+      if (end == optarg || mode < 0 || mode > 2) {
+        cerr << "Invalid --occ-mode=" << optarg << " (expected 0,1,2)" << endl;
+        exit(1);
+      }
+      config.setOccMode(static_cast<int>(mode));
+      }
       break;
 
     case 'q': {

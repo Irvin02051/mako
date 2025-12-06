@@ -1,0 +1,12 @@
+[
+  {
+    "scenario": "dbtest_baseline_tpcc",
+    "agg_throughput_tps": 78689.0,
+    "avg_latency_ms": 0.0248364
+  },
+  {
+    "scenario": "dbtest_silo_tpcc",
+    "agg_throughput_tps": 77370.7,
+    "avg_latency_ms": 0.0252748
+  }
+]

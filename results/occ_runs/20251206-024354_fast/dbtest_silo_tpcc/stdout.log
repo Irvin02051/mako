@@ -1,0 +1,7 @@
+# Command: ./build/dbtest -q config/mako_single_node.yml -N local_s0 -t 2 --occ-mode=2
+# Working dir: /home/irvin/mako
+20251106-02:44.28-945606(us) 34091 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-02:44.28-945668(us) 34091 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+./build/dbtest: unrecognized option '--occ-mode=2'
+
+# Exit code: 1

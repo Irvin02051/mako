@@ -1,0 +1,76 @@
+# Command: ./build/dbtest -q config/mako_single_node.yml -N local_s0 -t 2
+# Working dir: /home/irvin/mako
+20251106-03:22.08-722852(us) 46963 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:22.08-722933(us) 46963 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+20251106-03:22.08-722956(us) 46963 * handle_new_config_format (dbtest.cc:144):    Site local_s0: shard=0, replica_idx=0, is_leader=1, cluster=localhost
+allocator::Initialize()
+  hugepgsize: 2097152
+  use MADV_WILLNEED: 1
+  mmap() region [0x7e5d9a400000, 0x7e5dda600000)
+cpu0 owns [0x7e5d9a400000, 0x7e5dba400000)
+cpu1 owns [0x7e5dba400000, 0x7e5dda400000)
+Database Benchmark:
+  pid: 46963
+settings:
+  num-cpus    : 4
+  num-threads : 2
+  shardIndex  : 0
+  paxos_proc_name  : localhost
+  nshards     : 1
+  is_micro    : 0
+  is_replicated : 0
+  var-encode  : yes
+  allocator   : jemalloc
+system properties:
+  tuple_prefetch          : no
+  btree_node_prefetch     : yes
+tpcc settings:
+  cross_partition_transactions : 1
+  read_only_snapshots          : 1
+  partition_locks              : 0
+  separate_tree_per_partition  : 1
+  new_order_remote_item_pct    : 1
+  new_order_fast_id_gen        : 1
+  uniform_item_dist            : 0
+  order_status_scan_hack       : 0
+  workload_mix                 : [45, 43, 4, 4, 4]
+new table is createded with name: customer_0, table-id: 1, on shard-server id:0
+new table is createded with name: customer_1, table-id: 2, on shard-server id:0
+new table is createded with name: customer_name_idx_0, table-id: 3, on shard-server id:0
+new table is createded with name: customer_name_idx_1, table-id: 4, on shard-server id:0
+new table is createded with name: district_0, table-id: 5, on shard-server id:0
+new table is createded with name: district_1, table-id: 6, on shard-server id:0
+new table is createded with name: history_0, table-id: 7, on shard-server id:0
+new table is createded with name: history_1, table-id: 8, on shard-server id:0
+new table is createded with name: new_order_0, table-id: 9, on shard-server id:0
+new table is createded with name: new_order_1, table-id: 10, on shard-server id:0
+new table is createded with name: oorder_0, table-id: 11, on shard-server id:0
+new table is createded with name: oorder_1, table-id: 12, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_0, table-id: 13, on shard-server id:0
+new table is createded with name: oorder_c_id_idx_1, table-id: 14, on shard-server id:0
+new table is createded with name: order_line_0, table-id: 15, on shard-server id:0
+new table is createded with name: order_line_1, table-id: 16, on shard-server id:0
+new table is createded with name: stock_0, table-id: 17, on shard-server id:0
+new table is createded with name: stock_1, table-id: 18, on shard-server id:0
+new table is createded with name: stock_data_0, table-id: 19, on shard-server id:0
+new table is createded with name: stock_data_1, table-id: 20, on shard-server id:0
+new table is createded with name: warehouse_0, table-id: 21, on shard-server id:0
+new table is createded with name: warehouse_1, table-id: 22, on shard-server id:0
+new table is createded with name: item, table-id: 23, on shard-server id:0
+20251106-03:22.08-725763(us) 46963 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:22.08-725825(us) 46963 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:22.08-725928(us) 46963 PANIC FastTransport   (fasttransport.cc:107): Unknown transport type
+20251106-03:22.08-726342(us) 46963 * ParseNewFormat  (configuration.cc:99): Using new configuration format
+20251106-03:22.08-726399(us) 46963 * ParseNewFormat  (configuration.cc:159): Loaded 1 sites in 1 shards
+[TRANSPORT] Using default: rrr
+20251106-03:22.08-726461(us) 46963 PANIC FastTransport   (fasttransport.cc:107): Unknown transport type
+20251106-03:22.08-726769(us) 46963 ! _Panic          (message.cc:151):   ./build/dbtest(+0x8eb28) [0x55cc108ccb28]
+20251106-03:22.08-726795(us) 46963 ! _Panic          (message.cc:151):   ./build/dbtest(+0x91e83) [0x55cc108cfe83]
+20251106-03:22.08-726807(us) 46963 ! _Panic          (message.cc:151):   ./build/dbtest(+0x863eb) [0x55cc108c43eb]
+20251106-03:22.08-726818(us) 46963 ! _Panic          (message.cc:151):   ./build/dbtest(+0x89415) [0x55cc108c7415]
+20251106-03:22.08-726829(us) 46963 ! _Panic          (message.cc:151):   /lib/x86_64-linux-gnu/libstdc++.so.6(+0xdc253) [0x7e5ddc0dc253]
+20251106-03:22.08-726840(us) 46963 ! _Panic          (message.cc:151):   /lib/x86_64-linux-gnu/libc.so.6(+0x94ac3) [0x7e5ddbc94ac3]
+20251106-03:22.08-726851(us) 46963 ! _Panic          (message.cc:151):   /lib/x86_64-linux-gnu/libc.so.6(+0x1268c0) [0x7e5ddbd268c0]
+
+# Exit code: -6

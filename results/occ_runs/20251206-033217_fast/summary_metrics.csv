@@ -1,0 +1,3 @@
+scenario,throughput_txn_per_s,avg_latency_ms,abort_rate_per_s
+dbtest_baseline_tpcc,78,894,0.0248,11.82
+dbtest_silo_tpcc,78,279,0.0250,13.02

@@ -1,0 +1,26 @@
+{
+  "name": "dbtest_silo_tpcc",
+  "description": "dbtest TPCC run with Silo OCC (occ-mode=2).",
+  "mode": "fast",
+  "command_template": "./build/dbtest -q config/mako_single_node.yml -N local_s0 -t {threads} --occ-mode=2",
+  "command": [
+    "./build/dbtest",
+    "-q",
+    "config/mako_single_node.yml",
+    "-N",
+    "local_s0",
+    "-t",
+    "2",
+    "--occ-mode=2"
+  ],
+  "placeholders": {
+    "threads": 2
+  },
+  "env": {
+    "MAKO_ENABLE_BATCH_VALIDATION": "0",
+    "DBTEST_EXIT_AFTER_SECS": "5"
+  },
+  "workdir": "/home/irvin/mako",
+  "timestamp": "20251206-024354",
+  "dry_run": false
+}

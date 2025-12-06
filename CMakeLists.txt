@@ -8,6 +8,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(mako)
 
+option(ENABLE_RRR_COMPONENTS "Build RRR/deptran/txlog components" OFF)
+
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -496,8 +498,6 @@ set(MAKO_SRCFILES
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/transport.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/fasttransport.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/erpc_backend.cc"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/rrr_rpc_backend.cc"
-  "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/multi_transport_manager.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/configuration.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/timestamp.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/promise.cc"
@@ -506,6 +506,18 @@ set(MAKO_SRCFILES
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/server.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/benchmarks/abstract_db.cc"
 )
+
+if(ENABLE_RRR_COMPONENTS)
+  list(APPEND MAKO_SRCFILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/rrr_rpc_backend.cc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/lib/multi_transport_manager.cc"
+  )
+else()
+  list(APPEND MAKO_SRCFILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/paxos_stubs.cc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/mako/multi_transport_stubs.cc"
+  )
+endif()
 
 # Benchmark flags
 set(BENCH_CXXFLAGS ${CXXFLAGS})
@@ -552,20 +564,116 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${W}/masstree/config.h")
 endif()
 
 
-# Add rpc defined in Janus
-add_custom_command(
-  OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.h
-         ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.py
-  COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/bin/rpcgen --cpp --python src/deptran/rcc_rpc.rpc
-  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.rpc
-  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-)
+if(ENABLE_RRR_COMPONENTS)
+  # Add rpc defined in Janus
+  add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.h
+           ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.py
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/bin/rpcgen --cpp --python src/deptran/rcc_rpc.rpc
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.rpc
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+  )
 
-# Create a target for the generated RPC files
-add_custom_target(rcc_rpc_gen DEPENDS 
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.h
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.py
-)
+  # Create a target for the generated RPC files
+  add_custom_target(rcc_rpc_gen DEPENDS 
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/deptran/rcc_rpc.py
+  )
+
+  # Custom command for lz4 library - build only if missing
+  if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third-party/lz4/liblz4.so")
+    message(STATUS "Building LZ4 library...")
+    execute_process(
+      COMMAND make -C "${CMAKE_CURRENT_SOURCE_DIR}/third-party/lz4" library
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+      RESULT_VARIABLE lz4_result
+    )
+    if(NOT lz4_result EQUAL 0)
+      message(FATAL_ERROR "Failed to build LZ4 library")
+    endif()
+    message(STATUS "LZ4 library built successfully")
+  endif()
+
+  # Build libtxlog.so natively with CMake instead of WAF
+  # Collect RRR source files
+  file(GLOB RRR_SRC
+      "src/rrr/base/*.hpp"
+      "src/rrr/base/*.cpp"
+      "src/rrr/misc/*.hpp"
+      "src/rrr/misc/*.cpp"
+      "src/rrr/reactor/*.h"
+      "src/rrr/reactor/*.cc"
+      "src/rrr/pylib/simplerpc/_pyrpc.cpp"
+      "src/rrr/rpc/*.cpp"
+      "src/rrr/rpc/*.hpp"
+      "src/rrr/utils/*.h"
+      "src/rrr/rrr.h"
+      "src/rrr/rrr.hpp"
+  )
+
+  # Collect MEMDB source files
+  file(GLOB MEMDB_SRC
+      "src/memdb/*.h"
+      "src/memdb/*.cc"
+  )
+
+  # Collect deptran and bench source files (matching WAF's ant_glob patterns)
+  file(GLOB_RECURSE DEPTRAN_SRC
+      "src/deptran/*.cc"
+      "src/deptran/*/*.cc"
+      "src/bench/*/*.cc"
+  )
+  # Exclude specific files as per WAF configuration
+  list(FILTER DEPTRAN_SRC EXCLUDE REGEX "src/deptran/s_main.cc")
+  list(FILTER DEPTRAN_SRC EXCLUDE REGEX "src/deptran/paxos_main_helper.cc")
+  list(FILTER DEPTRAN_SRC EXCLUDE REGEX "src/bench/paxos_lib/.*")
+  # Exclude instrumented scheduler (reference file only)
+  list(FILTER DEPTRAN_SRC EXCLUDE REGEX ".*scheduler_instrumented\\.cc$")
+
+  # Build libtxlog as a shared library
+  add_library(txlog SHARED
+      src/deptran/paxos_main_helper.cc
+      ${DEPTRAN_SRC}
+      ${RRR_SRC}
+      ${MEMDB_SRC}
+  )
+
+  # Add dependency to ensure rcc_rpc.h is generated before txlog is built
+  add_dependencies(txlog rcc_rpc_gen)
+
+  target_include_directories(txlog PRIVATE
+      src
+      src/rrr
+      src/memdb
+      src/deptran
+      src/bench
+      ${CMAKE_CURRENT_SOURCE_DIR}/third-party/rusty-cpp/include
+      dependencies/yaml-cpp/include
+      ${Boost_INCLUDE_DIRS}
+      ${Python3_INCLUDE_DIRS}
+  )
+
+  target_compile_options(txlog PRIVATE ${BENCH_CXXFLAGS})
+  target_compile_definitions(txlog PRIVATE CONFIG_H=\"${CONFIG_H}\")
+
+  target_link_libraries(txlog
+      yaml-cpp
+      Boost::system
+      Boost::filesystem
+      Boost::thread
+      Boost::coroutine
+      Boost::context
+      pthread
+      ${CMAKE_DL_LIBS}
+      Python3::Python
+  )
+
+  # Set output location to match expected path
+  set_target_properties(txlog PROPERTIES
+      LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+      OUTPUT_NAME "txlog"
+  )
+endif()
 
 # Custom command for lz4 library - build only if missing
 if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third-party/lz4/liblz4.so")
@@ -580,86 +688,6 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third-party/lz4/liblz4.so")
   endif()
   message(STATUS "LZ4 library built successfully")
 endif()
-
-# Build libtxlog.so natively with CMake instead of WAF
-# Collect RRR source files
-file(GLOB RRR_SRC
-    "src/rrr/base/*.hpp"
-    "src/rrr/base/*.cpp"
-    "src/rrr/misc/*.hpp"
-    "src/rrr/misc/*.cpp"
-    "src/rrr/reactor/*.h"
-    "src/rrr/reactor/*.cc"
-    "src/rrr/pylib/simplerpc/_pyrpc.cpp"
-    "src/rrr/rpc/*.cpp"
-    "src/rrr/rpc/*.hpp"
-    "src/rrr/utils/*.h"
-    "src/rrr/rrr.h"
-    "src/rrr/rrr.hpp"
-)
-
-# Collect MEMDB source files
-file(GLOB MEMDB_SRC
-    "src/memdb/*.h"
-    "src/memdb/*.cc"
-)
-
-# Collect deptran and bench source files (matching WAF's ant_glob patterns)
-file(GLOB_RECURSE DEPTRAN_SRC
-    "src/deptran/*.cc"
-    "src/deptran/*/*.cc"
-    "src/bench/*/*.cc"
-)
-# Exclude specific files as per WAF configuration
-list(FILTER DEPTRAN_SRC EXCLUDE REGEX "src/deptran/s_main.cc")
-list(FILTER DEPTRAN_SRC EXCLUDE REGEX "src/deptran/paxos_main_helper.cc")
-list(FILTER DEPTRAN_SRC EXCLUDE REGEX "src/bench/paxos_lib/.*")
-# Exclude instrumented scheduler (reference file only)
-list(FILTER DEPTRAN_SRC EXCLUDE REGEX ".*scheduler_instrumented\\.cc$")
-
-# Build libtxlog as a shared library
-add_library(txlog SHARED
-    src/deptran/paxos_main_helper.cc
-    ${DEPTRAN_SRC}
-    ${RRR_SRC}
-    ${MEMDB_SRC}
-)
-
-# Add dependency to ensure rcc_rpc.h is generated before txlog is built
-add_dependencies(txlog rcc_rpc_gen)
-
-target_include_directories(txlog PRIVATE
-    src
-    src/rrr
-    src/memdb
-    src/deptran
-    src/bench
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/rusty-cpp/include
-    dependencies/yaml-cpp/include
-    ${Boost_INCLUDE_DIRS}
-    ${Python3_INCLUDE_DIRS}
-)
-
-target_compile_options(txlog PRIVATE ${BENCH_CXXFLAGS})
-target_compile_definitions(txlog PRIVATE CONFIG_H=\"${CONFIG_H}\")
-
-target_link_libraries(txlog
-    yaml-cpp
-    Boost::system
-    Boost::filesystem
-    Boost::thread
-    Boost::coroutine
-    Boost::context
-    pthread
-    ${CMAKE_DL_LIBS}
-    Python3::Python
-)
-
-# Set output location to match expected path
-set_target_properties(txlog PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
-    OUTPUT_NAME "txlog"
-)
 
 # Build stamp files
 add_custom_command(
@@ -704,8 +732,17 @@ target_compile_definitions(mako PUBLIC CONFIG_H=\"${CONFIG_H}\")
 target_include_directories(mako PUBLIC ${LIBEVENT_INCLUDE_DIRS})
 set_target_properties(mako PROPERTIES OUTPUT_NAME "mako")
 
+if(NOT ENABLE_RRR_COMPONENTS)
+  target_compile_definitions(mako PUBLIC MAKO_DISABLE_RRR)
+endif()
+
 
 # ------------------------------------- build apps -----------------------------------------------
+
+set(TXLOG_OPTIONAL_LIBS "")
+if(ENABLE_RRR_COMPONENTS)
+  list(APPEND TXLOG_OPTIONAL_LIBS txlog)
+endif()
 
 # Custom targets for additional dependencies
 # lz4 is handled during configuration, no need for custom target
@@ -733,7 +770,7 @@ function(add_apps exec_name exec_path)
       mako
       erpc
       rust_lib
-      txlog  # Link to the CMake txlog target instead of the .so file
+      ${TXLOG_OPTIONAL_LIBS}
       ${BENCH_LDFLAGS}
       yaml-cpp
       pthread
@@ -748,9 +785,17 @@ function(add_apps exec_name exec_path)
   
   # Add dependencies
   if(ENABLE_BORROW_CHECKING)
-    add_dependencies(${exec_name} mako erpc rust_lib txlog build_rusty_cpp_checker)
+    if(ENABLE_RRR_COMPONENTS)
+      add_dependencies(${exec_name} mako erpc rust_lib txlog build_rusty_cpp_checker)
+    else()
+      add_dependencies(${exec_name} mako erpc rust_lib build_rusty_cpp_checker)
+    endif()
   else()
-    add_dependencies(${exec_name} mako erpc rust_lib txlog)
+    if(ENABLE_RRR_COMPONENTS)
+      add_dependencies(${exec_name} mako erpc rust_lib txlog)
+    else()
+      add_dependencies(${exec_name} mako erpc rust_lib)
+    endif()
   endif()
 endfunction()
 
@@ -791,7 +836,7 @@ target_link_libraries(test_batch_validation_stress
     mako
     erpc
     rust_lib
-    txlog
+    ${TXLOG_OPTIONAL_LIBS}
     ${BENCH_LDFLAGS}
     yaml-cpp
     pthread
@@ -803,7 +848,11 @@ target_link_libraries(test_batch_validation_stress
     ${PROTOBUF_LDFLAGS}
     ${JEMALLOC_LDFLAGS}
 )
-add_dependencies(test_batch_validation_stress mako erpc rust_lib txlog)
+if(ENABLE_RRR_COMPONENTS)
+  add_dependencies(test_batch_validation_stress mako erpc rust_lib txlog)
+else()
+  add_dependencies(test_batch_validation_stress mako erpc rust_lib)
+endif()
 
 # RPC benchmark binary
 add_executable(rpcbench test/rpcbench.cc test/benchmark_service.cc)

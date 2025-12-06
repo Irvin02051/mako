@@ -1,0 +1,166 @@
+[33mcommit bdde2102d97d761cba60e1babc91d48173e543cc[m[33m ([m[1;36mHEAD -> [m[1;32mirvin-txn-edit[m[33m)[m
+Author: Minzhi Wang <minzhiwang123@gmail.com>
+Date:   Thu Dec 4 20:27:49 2025 +0000
+
+    Updated bubble plot script for performance testing
+
+[1mdiff --git a/scripts/plot_performance_bubble.py b/scripts/plot_performance_bubble.py[m
+[1mnew file mode 100644[m
+[1mindex 00000000..474dc094[m
+[1m--- /dev/null[m
+[1m+++ b/scripts/plot_performance_bubble.py[m
+[36m@@ -0,0 +1,154 @@[m
+[32m+[m[32m#!/usr/bin/env python3[m
+[32m+[m[32m"""Plot a bubble chart comparing pipeline variants.[m
+[32m+[m
+[32m+[m[32mThe script focuses on four pipeline strategies (baseline, batch, parallel,[m
+[32m+[m[32mand batch+parallel) but also lets you supply your own JSON input so it can be[m
+[32m+[m[32mreused for other experiments.[m
+[32m+[m[32m"""[m
+[32m+[m[32mfrom __future__ import annotations[m
+[32m+[m
+[32m+[m[32mimport argparse[m
+[32m+[m[32mimport json[m
+[32m+[m[32mfrom pathlib import Path[m
+[32m+[m[32mfrom typing import List, Mapping, Sequence[m
+[32m+[m
+[32m+[m[32mimport matplotlib.pyplot as plt[m
+[32m+[m
+[32m+[m[32mDefaultVariant = Mapping[str, float][m
+[32m+[m
+[32m+[m[32mDEFAULT_VARIANTS: List[DefaultVariant] = [[m
+[32m+[m[32m    {"name": "Baseline", "throughput": 120.0, "latency_ms": 9.8, "cpu_pct": 45.0},[m
+[32m+[m[32m    {"name": "Batch", "throughput": 180.0, "latency_ms": 11.3, "cpu_pct": 55.0},[m
+[32m+[m[32m    {"name": "Parallel", "throughput": 210.0, "latency_ms": 8.4, "cpu_pct": 60.0},[m
+[32m+[m[32m    {[m
+[32m+[m[32m        "name": "Batch + Parallel",[m
+[32m+[m[32m        "throughput": 275.0,[m
+[32m+[m[32m        "latency_ms": 9.1,[m
+[32m+[m[32m        "cpu_pct": 68.0,[m
+[32m+[m[32m    },[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef parse_args() -> argparse.Namespace:[m
+[32m+[m[32m    parser = argparse.ArgumentParser(description=__doc__)[m
+[32m+[m[32m    parser.add_argument([m
+[32m+[m[32m        "--data-file",[m
+[32m+[m[32m        type=Path,[m
+[32m+[m[32m        help=([m
+[32m+[m[32m            "Optional JSON file containing an array of entries with "[m
+[32m+[m[32m            "name, throughput, latency_ms, and cpu_pct fields"[m
+[32m+[m[32m        ),[m
+[32m+[m[32m    )[m
+[32m+[m[32m    parser.add_argument([m
+[32m+[m[32m        "--output",[m
+[32m+[m[32m        type=Path,[m
+[32m+[m[32m        help="If provided, save the plot to this path instead of showing it",[m
+[32m+[m[32m    )[m
+[32m+[m[32m    parser.add_argument([m
+[32m+[m[32m        "--title",[m
+[32m+[m[32m        default="Pipeline performance bubble chart",[m
+[32m+[m[32m        help="Override the plot title",[m
+[32m+[m[32m    )[m
+[32m+[m[32m    parser.add_argument([m
+[32m+[m[32m        "--size-key",[m
+[32m+[m[32m        default="cpu_pct",[m
+[32m+[m[32m        choices=["cpu_pct", "throughput", "latency_ms"],[m
+[32m+[m[32m        help="Metric to proportionally scale bubble sizes with",[m
+[32m+[m[32m    )[m
+[32m+[m[32m    parser.add_argument([m
+[32m+[m[32m        "--invert-latency",[m
+[32m+[m[32m        action="store_true",[m
+[32m+[m[32m        help="If set, invert the y-axis so that lower latency sits higher",[m
+[32m+[m[32m    )[m
+[32m+[m[32m    return parser.parse_args()[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef load_data(path: Path | None) -> List[DefaultVariant]:[m
+[32m+[m[32m    if path is None:[m
+[32m+[m[32m        return DEFAULT_VARIANTS[m
+[32m+[m
+[32m+[m[32m    try:[m
+[32m+[m[32m        raw = json.loads(path.read_text())[m
+[32m+[m[32m    except json.JSONDecodeError as exc:  # pragma: no cover[m
+[32m+[m[32m        raise SystemExit(f"Failed to parse JSON data: {exc}") from exc[m
+[32m+[m
+[32m+[m[32m    if not isinstance(raw, Sequence):  # pragma: no cover[m
+[32m+[m[32m        raise SystemExit("JSON data must be a list of variant dictionaries")[m
+[32m+[m
+[32m+[m[32m    normalized = [][m
+[32m+[m[32m    required_fields = {"name", "throughput", "latency_ms", "cpu_pct"}[m
+[32m+[m[32m    for entry in raw:[m
+[32m+[m[32m        missing = required_fields - set(entry)[m
+[32m+[m[32m        if missing:[m
+[32m+[m[32m            missing_str = ", ".join(sorted(missing))[m
+[32m+[m[32m            raise SystemExit(f"Entry {entry!r} missing: {missing_str}")[m
+[32m+[m[32m        normalized.append(entry)[m
+[32m+[m[32m    return normalized[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef scaled_sizes(values: Sequence[float]) -> List[float]:[m
+[32m+[m[32m    if not values:[m
+[32m+[m[32m        return [][m
+[32m+[m[32m    min_v = min(values)[m
+[32m+[m[32m    max_v = max(values)[m
+[32m+[m[32m    if min_v == max_v:[m
+[32m+[m[32m        return [400.0] * len(values)[m
+[32m+[m[32m    return [300.0 + 900.0 * ((v - min_v) / (max_v - min_v)) for v in values][m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef plot(variants: Sequence[DefaultVariant], args: argparse.Namespace) -> None:[m
+[32m+[m[32m    fig, ax = plt.subplots(figsize=(10, 6))[m
+[32m+[m
+[32m+[m[32m    names = [v["name"] for v in variants][m
+[32m+[m[32m    throughput = [float(v["throughput"]) for v in variants][m
+[32m+[m[32m    latency = [float(v["latency_ms"]) for v in variants][m
+[32m+[m[32m    size_values = [float(v[args.size_key]) for v in variants][m
+[32m+[m
+[32m+[m[32m    bubbles = ax.scatter([m
+[32m+[m[32m        throughput,[m
+[32m+[m[32m        latency,[m
+[32m+[m[32m        s=scaled_sizes(size_values),[m
+[32m+[m[32m        alpha=0.6,[m
+[32m+[m[32m        c=throughput,[m
+[32m+[m[32m        cmap="viridis",[m
+[32m+[m[32m        edgecolors="black",[m
+[32m+[m[32m        linewidth=0.8,[m
+[32m+[m[32m    )[m
+[32m+[m
+[32m+[m[32m    for x, y, label in zip(throughput, latency, names):[m
+[32m+[m[32m        ax.annotate([m
+[32m+[m[32m            label,[m
+[32m+[m[32m            (x, y),[m
+[32m+[m[32m            textcoords="offset points",[m
+[32m+[m[32m            xytext=(0, 10),[m
+[32m+[m[32m            ha="center",[m
+[32m+[m[32m            fontsize=10,[m
+[32m+[m[32m        )[m
+[32m+[m
+[32m+[m[32m    ax.set_xlabel("Throughput (k txns/s)")[m
+[32m+[m[32m    ax.set_ylabel("Latency (ms)")[m
+[32m+[m[32m    ax.set_title(args.title)[m
+[32m+[m[32m    if args.invert_latency:[m
+[32m+[m[32m        ax.invert_yaxis()[m
+[32m+[m[32m    ax.grid(True, linestyle="--", alpha=0.3)[m
+[32m+[m
+[32m+[m[32m    cbar = fig.colorbar(bubbles, ax=ax, label="Throughput (k txns/s)")[m
+[32m+[m[32m    cbar.ax.tick_params(labelsize=9)[m
+[32m+[m
+[32m+[m[32m    fig.tight_layout()[m
+[32m+[m
+[32m+[m[32m    if args.output:[m
+[32m+[m[32m        fig.savefig(args.output, dpi=300)[m
+[32m+[m[32m        print(f"Saved bubble chart to {args.output}")[m
+[32m+[m[32m    else:[m
+[32m+[m[32m        plt.show()[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef main() -> None:[m
+[32m+[m[32m    args = parse_args()[m
+[32m+[m[32m    variants = load_data(args.data_file)[m
+[32m+[m[32m    plot(variants, args)[m
+[32m+[m
+[32m+[m
+[32m+[m[32mif __name__ == "__main__":[m
+[32m+[m[32m    main()[m

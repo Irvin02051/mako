@@ -45,6 +45,7 @@ namespace occ {
 template <template <typename> class Protocol, typename Traits>
 class TxnBatchBuilder;
 }
+class SiloValidator;
 }
 
 // Forward declaration for batch validator
@@ -424,6 +425,7 @@ class transaction : public transaction_base {
   // Friend for batch validation (parallel validation access to protected members)
   friend class mako::BatchValidator<Protocol, Traits>;
   friend class mako::occ::TxnBatchBuilder<Protocol, Traits>;
+  friend class mako::SiloValidator;
 
 public:
 

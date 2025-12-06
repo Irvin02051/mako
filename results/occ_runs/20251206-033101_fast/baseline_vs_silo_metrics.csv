@@ -1,0 +1,3 @@
+scenario,agg_throughput_tps,avg_latency_ms
+dbtest_baseline_tpcc,55124.1,0.0176208
+dbtest_silo_tpcc,56556.9,0.0171574
