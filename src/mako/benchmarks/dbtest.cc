@@ -1,5 +1,6 @@
 #include <iostream>
 #include <mako.hh>
+#include "../silo_parallel_validator.h"
 
 using namespace std;
 using namespace util;
@@ -23,13 +24,14 @@ static void parse_command_line_args(int argc,
       {"paxos-proc-name"            , required_argument , 0                          , 'P'} ,
       {"site-name"                  , required_argument , 0                          , 'N'} ,
       {"local-shards"               , required_argument , 0                          , 'L'} ,
+      {"validation"                 , required_argument , 0                          , 'V'} ,
       {"occ-mode"                   , required_argument , 0                          , 'O'} ,
       {"is-micro"                   , no_argument       , &is_micro                  ,   1} ,
       {"is-replicated"              , no_argument       , &is_replicated             ,   1} ,
       {0, 0, 0, 0}
     };
     int option_index = 0;
-    int c = getopt_long(argc, argv, "t:g:q:F:P:N:L:O:", long_options, &option_index);
+    int c = getopt_long(argc, argv, "t:g:q:F:P:N:L:O:V:", long_options, &option_index);
     if (c == -1)
       break;
 
@@ -66,6 +68,21 @@ static void parse_command_line_args(int argc,
 
     case 'L':
       local_shards_str = string(optarg);
+      break;
+
+    case 'V': {
+      auto& config = BenchmarkConfig::getInstance();
+      std::string mode(optarg ? optarg : "");
+      if (mode == "sequential") {
+        config.setValidationMode(BenchmarkConfig::ValidationMode::Sequential);
+      } else if (mode == "parallel") {
+        config.setValidationMode(BenchmarkConfig::ValidationMode::Parallel);
+      } else {
+        cerr << "Invalid --validation=" << mode
+             << " (expected 'sequential' or 'parallel')" << endl;
+        exit(1);
+      }
+      }
       break;
 
     case 'O': {
@@ -195,6 +212,12 @@ main(int argc, char **argv)
 
   init_env();
 
+  const bool parallel_validation =
+      benchConfig.getValidationMode() == BenchmarkConfig::ValidationMode::Parallel;
+  if (parallel_validation) {
+    mako::SiloParallelValidator::Instance().Start();
+  }
+
   // Check if running in multi-shard mode
   if (benchConfig.getConfig() && benchConfig.getConfig()->multi_shard_mode) {
     // Multi-shard mode: initialize database for each local shard
@@ -239,6 +262,10 @@ main(int argc, char **argv)
     if (benchConfig.getLeaderConfig()) {
       run_workers(db);
     }
+  }
+
+  if (parallel_validation) {
+    mako::SiloParallelValidator::Instance().Shutdown();
   }
 
   db_close() ;

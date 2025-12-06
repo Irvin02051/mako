@@ -1,0 +1,4 @@
+threads,agg_throughput_tps,avg_latency_ms
+1,47073.7,0.020698
+2,77650.5,0.0251698
+4,97597.8,0.0402471
